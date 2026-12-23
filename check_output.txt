@@ -1,0 +1,21 @@
+0.4133428573 < obstruction root < 0.4133428574.
+q from 0 to 0.4133428574 covered by 365 boxes, max split depth 20.
+For parameters passing the step-(2,3) obstruction, four eliminations valid.
+Prefix n=4..104 of the band matrix >= I/200.
+Entry replacement and band truncation together cost < 0.000002.
+Tail from n=56 for q <= 1/10 has lower bound 0.05.
+Tail 1/10 to 1/5, lower bound 156227/10^6.
+Tail 1/5 to 3/10, lower bound 58222/10^6.
+Tail 3/10 to 17/50, lower bound 37946/10^6.
+Tail 17/50 to 2066714287/5000000000, lower bound 6792/10^6.
+Localization costs < 0.0037. Infinite Gram lower bound > 0.0013.
+exp(-0.89) < 0.4133428573.
+Four-level obstruction, table row 1: sum 999975/10^6 < 1.
+Four-level obstruction, table row 2: sum 999835/10^6 < 1.
+Four-level obstruction, table row 3: sum 996519/10^6 < 1.
+Both receivers agree on all 100 matrix units at each of 5 q values (error < 1e-10).
+9 degree-seven deformed-polynomial splits and degrading isometries passed.
+eta=4/5, q=1/2. Predicted coefficient 1/5.
+E=2^(-8), lower and upper divided by E log2(1/E): 0.144748, 0.419101
+E=2^(-24), lower and upper divided by E log2(1/E): 0.181372, 0.273039
+E=2^(-40), lower and upper divided by E log2(1/E): 0.188823, 0.243823
