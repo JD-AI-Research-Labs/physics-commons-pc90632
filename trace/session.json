@@ -1,0 +1,1143 @@
+{
+  "problem": "PC-90632",
+  "source": "Codex session excerpts",
+  "events": [
+    {
+      "time_utc": "2026-12-23T10:32:23.083Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "So nun kommt ein einmaliger Sonderauftrag - mache hier weiter mit der Forschung […]"
+    },
+    {
+      "time_utc": "2026-12-23T11:35:06.509Z",
+      "speaker": "user",
+      "event": "research prompt",
+      "text": "Für den Sonderlauf jetzt gerade ein Hinweis: du darfst, wenn du denkst es ist sinnvoll und möglich auch mehr als ein Problem gleichzeitig bearbeiten"
+    },
+    {
+      "time_utc": "2026-12-23T11:55:20.575Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.351",
+      "input": "text(load(\"isu90632\")[1].body);await eval(load('ac'))(`python3 -B - <<'PY'\n${load('filterqa')}\nfor t in b:\n if t['no']==90632:print(t['sources'])\nPY`)",
+      "returned_utc": "2026-12-23T11:55:20.773Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:55:27.838Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.353",
+      "input": "store(\"gfield\",`async(repo,ref,path,key)=>{let r=await tools.mcp__codex_apps__github_fetch_file({repository_full_name:repo,ref,path});if(!r.structuredContent)text(r.content[0].text.slice(0,200));else{store(key,r.structuredContent.content);text(load(key).length)}}`)\nawait eval(load('gfield'))('QingyunQian/OpenProblemHunter','359b8ace49d05983641bc76f1f671b247fbec7ac','problems/PC-090632-advance/proof.md','proof90632')\ntext(load('proof90632'))",
+      "returned_utc": "2026-12-23T11:55:28.269Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:55:44.711Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.355",
+      "input": "await eval(load('wb'))('refs632',{open:[{ref_id:'https://arxiv.org/abs/2205.00341'},{ref_id:'https://arxiv.org/abs/2401.15634'},{ref_id:'https://arxiv.org/abs/2205.05736'},{ref_id:'https://arxiv.org/abs/2610.13854'}],response_length:'long'})\ntext(load('refs632').split('\\n').filter(l=>l.includes('Abstract')||l.includes('Title:')||l.includes('antidegrada')||l.includes('capacity of')))\ntext(load(\"isu90632\")[0].body.slice(0,3200))",
+      "returned_utc": "2026-12-23T11:55:46.050Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:55:59.026Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.356",
+      "input": "text(load(\"proof90632\").slice(400,3500));text(load(\"isu90632\")[1].issue_number)",
+      "returned_utc": "2026-12-23T11:55:59.059Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:02.041Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.359",
+      "input": "await eval(load('wb'))('l632',{search_query:[{q:'\"loss-dephasing\" \"low energy\" quantum capacity photon efficiency 2026 quantum bosonic low power logarithmic asymptotic'}, {q:'\"loss-dephasing\" antidegradable limit 2026 quantum capacity'}, {q:'deformed exponential zeros geometric separation Pólya real negative zeros y\\'(x)=y(qx)'}],response_length:'long'})\ntext(load('l632').split(\"\\n\").filter(x=>x.length<280&&x.includes(\"(http\")).slice(0,40))",
+      "returned_utc": "2026-12-23T11:57:04.164Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:06.223Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.535",
+      "input": "await eval(load('auditcmd'))(`date; python3.11 -B - <<'PY'\nimport json; d=json.load(open('../founding.json'));p=next(x for x in d['problems'] if x['no']==90632);print(p['statement'],p['title']);print(p['sources']);print(p['settled']);print(p['still_open']);print(str(p['community_solutions'])[:3200])\nPY\nls ../ | grep 90632`)",
+      "returned_utc": "2026-12-23T11:57:06.400Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:11.831Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.536",
+      "input": "await eval(load('auditcmd'))(`python3.11 -B - <<'PY'\nimport json; d=json.load(open('../founding.json'));p=next(x for x in d['problems'] if x['no']==90632);print(p.keys());print(str(p.get('community_solutions'))[:3000])\nPY\nls ../ | grep -E '90632|loss|depha|review' | tail -35`)",
+      "returned_utc": "2026-12-23T11:57:11.981Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:16.440Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.537",
+      "input": "await eval(load('auditcmd'))(`python3.11 -B - <<'PY'\nimport json; d=json.load(open('../founding.json'));p=next(x for x in d['problems'] if x['no']==90632);print(p['best_known']);print(p['url'])\nPY`);let r=await tools.web__run({search_query:[{q:'bosonic loss dephasing channel anti degradable 2026 zero capacity 2401.15634 positive semidefinite conjecture'}],response_length:'short'});text(r.slice(0,2400))",
+      "returned_utc": "2026-12-23T11:57:18.118Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:29.548Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.361",
+      "input": "await eval(load('wb'))('refs632b',{find:[{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:\"anti-degradable\"},{ref_id:'https://arxiv.org/pdf/2205.00341',pattern:\"degradable\"},{ref_id:'https://arxiv.org/pdf/1709.04357',pattern:\"zeros\"}],response_length:'long'})\ntext(load('refs632b').split('\\n').filter(l=>/Theorem|Conjecture|threshold|condition|necessary|negative zeros/i.test(l)).slice(0,70))",
+      "returned_utc": "2026-12-23T11:57:31.217Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:57:34.102Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.362",
+      "input": "let s=load(\"refs632b\");text(s.slice(0,6600));text(s.slice(s.indexOf('L4325'),s.indexOf('L4325')+600))",
+      "returned_utc": "2026-12-23T11:57:34.125Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:58:49.754Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.365",
+      "input": "await eval(load('wb'))('antu632',{search_query:[{q:'\"loss-dephasing channel\" anti-degradability Mele conjecture 2026 exact anti-degradability threshold'}, {q:'\"loss-dephasing\" \"antidegradability\" 2026 dephasing bosonic channel conjecture solutions'}, {q:'\"loss-dephasing\" anti-degradability 2026 site:arxiv.org Mele threshold'}, {q:'bosonic phase-damping channel antidegradable conjecture solved 2026 bosonic photon loss'}],response_length:'long'})\ntext(load('antu632').split(\"\\n\").filter(x=>x.length<280&&x.includes(\"(http\")).slice(0,40))\ntext((await tools.exec_command({cmd:`date; ls problems/PC-90632 || true` })).output)",
+      "returned_utc": "2026-12-23T11:58:51.322Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T11:59:27.319Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.367",
+      "input": "store('p632',`async(cmd,p={})=>{let r=await tools.exec_command({cmd:\"cd \"+load('auditbase')+\"; \"+cmd,...p});text(r.output);if(r.session_id)text(r.session_id)}`)\nawait eval(load('p632'))(`cat > eval632.py <<'PY'\nimport numpy as np\nfrom scipy.special import comb\ndef test(q,s,N=100):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=np.sqrt(comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n))\n    R=G.copy()\n    for i in range(s):\n        r=R[i,i:]/B[i,i]/B[i:,i]\n        R[i:,i:]-=np.diag(B[i:,i]**2)\n        A=np.outer(B[i:,i]*r,B[i:,i]*r)\n        R[i:,i:]-=A-np.diag(A.diagonal())\n        print(i, 'r',r[:6])\n    F=B[s:,s:]@B[s:,s:].T\n    H=R[s:,s:]/F\n    print('H',H[:4,:4],np.linalg.eigvalsh(H)[:4])\nif __name__=='__main__':\n    for q in [.1,.2,.3,.4,2**.5-1]:\n        print(q)\n        test(q,3)\nPY\n${load(\"rv\")} eval632.py`)",
+      "returned_utc": "2026-12-23T11:59:27.486Z",
+      "output": "0.1\n0 r [1.e+00 1.e+00 1.e-01 1.e-03 1.e-06 1.e-10]\n1 r [1.00000000e+00 7.77817459e-01 6.40858799e-02 5.55500000e-04\n 4.96899026e-07 4.53608758e-11]\n2 r [1.00000000e+00 7.04944679e-01 5.03455874e-02 3.90361705e-04\n 3.18760555e-07 2.69404506e-11]\nH [[1.00000000e+00 6.77505020e-01 4.33253348e-02 3.06693410e-04]\n [6.77505020e-01 1.00000000e+00 5.18632747e-01 3.13175104e-02]\n [4.33253348e-02 5.18632747e-01 1.00000000e+00 4.72211613e-01]\n [3.06693410e-04 3.13175104e-02 4.72211613e-01 1.00000000e+00]] [0.10147967 0.26321742 0.32194777 0.35092386]\n0.2\n0 r [1.000e+00 1.000e+00 2.000e-01 8.000e-03 6.400e-05 1.024e-07]\n1 r [1.00000000e+00 8.48528137e-01 1.43182867e-01 4.99200000e-03\n 3.57656390e-05 5.22524368e-08]\n2 r [1.00000000e+00 8.59097201e-01 1.26354479e-01 3.94525963e-03\n 2.58099747e-05 3.49121810e-08]\nH [[1.         0.91891738 0.12205844 0.00348554]\n [0.91891738 1.         0.63951602 0.07992719]\n [0.12205844 0.63951602 1.         0.55502281]\n [0.00348554 0.07992719 0.55502281 1.        ]] [-0.09658738  0.14474608  0.17132829  0.17795971]\n0.3\n0 r [1.0000e+00 1.0000e+00 3.0000e-01 2.7000e-02 7.2900e-04 5.9049e-06]\n1 r [1.00000000e+00 9.19238816e-01 2.40755062e-01 1.91295000e-02\n 4.64609265e-04 3.44129708e-06]\n2 r [1.00000000e+00 1.04327194e+00 2.41229424e-01 1.72416551e-02\n 3.82923908e-04 2.62721196e-06]\nH [[1.         1.22745935 0.26320645 0.01734474]\n [1.22745935 1.         0.84078311 0.16211771]\n [0.26320645 0.84078311 1.         0.6793233 ]\n [0.01734474 0.16211771 0.6793233  1.        ]] [-0.38775679  0.04961921  0.07138526  0.07382951]\n0.4\n0 r [1.000000e+00 1.000000e+00 4.000000e-01 6.400000e-02 4.096000e-03\n 1.048576e-04]\n1 r [1.00000000e+00 9.89949494e-01 3.60266568e-01 5.19680000e-02\n 3.02171565e-03 7.10543244e-05]\n2 r [1.00000000e+00 1.26093299e+00 4.13709020e-01 5.42181440e-02\n 2.89573752e-03 6.31965122e-05]\nH [[1.         1.56262579 0.50607216 0.06259174]\n [1.56262579 1.         1.18383477 0.31327939]\n [0.50607216 1.18383477 1.         0.8863503 ]\n [0.06259174 0.31327939 0.8863503  1.        ]] [-0.74707789 -0.12477696  0.01840624  0.02303643]\n0.41421356237309515\n0 r [1.00000000e+00 1.00000000e+00 4.14213562e-01 7.10678119e-02\n 5.05063388e-03 1.48676780e-04]\n1 r [1.00000000e+00 1.00000000e+00 3.79234978e-01 5.88745030e-02\n 3.80884708e-03 1.03093003e-04]\n2 r [1.00000000e+00 1.29478920e+00 4.44301413e-01 6.27899159e-02\n 3.73503415e-03 9.38742198e-05]\nH [[1.         1.60512242 0.55118084 0.07390895]\n [1.60512242 1.         1.24984853 0.34418941]\n [0.55118084 1.24984853 1.         0.92665349]\n [0.07390895 0.34418941 0.92665349 1.        ]] [-0.799809   -0.16458346  0.0087024   0.01887248]"
+    },
+    {
+      "time_utc": "2026-12-23T11:59:46.015Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.368",
+      "input": "await eval(load('p632'))(`cat > eval632b.py <<'PY'\nimport numpy as np\nfrom scipy.special import comb\ndef test(q,s=2,N=180):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    for i in range(s):\n        C=np.sqrt(np.clip(B,0,None))\n        F=C@C.T\n        U=C[i:, :]* (G[i:,i]/F[i:,i])[:,None]\n        P=U@U.T\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\n    C=np.sqrt(np.clip(B[s:],0,None))\n    F=C@C.T\n    H=G[s:,s:]/F\n    return H,np.nanmin(B[s:])\nif __name__=='__main__':\n    for s in [2,3,4,5,8,12,16,24,32,48]:\n      for q in [.05,.1,.2,.3,.38,.4,.405,.41,.414]:\n        H,m=test(q,s)\n        print(s,q,np.round([m,np.linalg.eigvalsh(H).min(),H[0,1]],7))\nPY\n${load(\"rv\")} eval632b.py`,{max_output_tokens:1300})",
+      "returned_utc": "2026-12-23T11:59:46.189Z",
+      "output": "/work/physics-special/eval632b.py:16: RuntimeWarning: divide by zero encountered in divide\n  H=G[s:,s:]/F\n/work/physics-special/eval632b.py:16: RuntimeWarning: invalid value encountered in divide\n  H=G[s:,s:]/F\nTraceback (most recent call last):\n  File \"/work/physics-special/eval632b.py\", line 22, in <module>\n    print(s,q,np.round([m,np.linalg.eigvalsh(H).min(),H[0,1]],7))\n                          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 1359, in eigvalsh\n    w = gufunc(a, signature=signature)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 150, in _raise_linalgerror_eigenvalues_nonconvergence\n    raise LinAlgError(\"Eigenvalues did not converge\")\nnumpy.linalg.LinAlgError: Eigenvalues did not converge"
+    },
+    {
+      "time_utc": "2026-12-23T11:59:50.475Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.369",
+      "input": "await eval(load(\"p632\"))(`sed -i '' 's/N=180/N=70/' eval632b.py; ${load(\"rv\")} eval632b.py`)",
+      "returned_utc": "2026-12-23T11:59:50.630Z",
+      "output": "/work/physics-special/eval632b.py:16: RuntimeWarning: divide by zero encountered in divide\n  H=G[s:,s:]/F\n/work/physics-special/eval632b.py:16: RuntimeWarning: invalid value encountered in divide\n  H=G[s:,s:]/F\nTraceback (most recent call last):\n  File \"/work/physics-special/eval632b.py\", line 22, in <module>\n    print(s,q,np.round([m,np.linalg.eigvalsh(H).min(),H[0,1]],7))\n                          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 1359, in eigvalsh\n    w = gufunc(a, signature=signature)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 150, in _raise_linalgerror_eigenvalues_nonconvergence\n    raise LinAlgError(\"Eigenvalues did not converge\")\nnumpy.linalg.LinAlgError: Eigenvalues did not converge"
+    },
+    {
+      "time_utc": "2026-12-23T11:59:53.601Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.370",
+      "input": "await eval(load(\"p632\"))(`sed -i '' 's/P=U@U.T/U[:,i+1:]=0;P=U@U.T/' eval632b.py; ${load(\"rv\")} eval632b.py`)",
+      "returned_utc": "2026-12-23T11:59:53.781Z",
+      "output": "/work/physics-special/eval632b.py:13: RuntimeWarning: overflow encountered in square\n  B[i:,:]-=U**2\n/work/physics-special/eval632b.py:16: RuntimeWarning: overflow encountered in divide\n  H=G[s:,s:]/F\nTraceback (most recent call last):\n  File \"/work/physics-special/eval632b.py\", line 22, in <module>\n2 0.05 [0.        0.1147249 0.607102 ]\n2 0.1 [0.        0.0906601 0.6387936]\n2 0.2 [0.        0.0469938 0.7101629]\n2 0.3 [0.        0.0075907 0.8036999]\n2 0.38 [ 0.        -0.0503563  0.9420582]\n2 0.4 [ 0.        -0.0971044  1.0189447]\n2 0.405 [ 0.        -0.1185486  1.0495466]\n2 0.41 [ 0.        -0.1515703  1.0934502]\n2 0.414 [ 0.        -0.2152711  1.1713871]\n3 0.05 [0.        0.1926208 0.5323612]\n3 0.1 [0.        0.1575686 0.5660939]\n3 0.2 [0.        0.0942095 0.6385263]\n3 0.3 [0.        0.043473  0.7259675]\n3 0.38 [ 0.        -0.0246348  0.9100995]\n3 0.4 [-0.0165233 -0.5488381  1.4702338]\n3 0.405 [-0.0436799 -0.6336703  1.4374447]\n3 0.41 [-0.083763  -0.7770604  1.3749677]\n3 0.414 [-0.1587202 -1.1104455  1.2353534]\n4 0.05 [0.        0.2468374 0.4827462]\n4 0.1 [0.        0.2019738 0.5199171]\n4 0.2 [0.        0.1204661 0.5986771]\n4 0.3 [0.        0.0574119 0.6852836]\n4 0.38 [ 0.        -0.0025611  0.8752789]\n4 0.4 [-0.4014447 -6.262734   0.5120944]\n4 0.405 [-0.3638513 -5.878469   0.5334613]\n4 0.41 [-0.2999518 -4.9449178  0.64376  ]\n4 0.414 [-0.1753153 -2.8030118  0.998622 ]\n5 0.05 [0.        0.2874139 0.4468426]\n5 0.1 [0.        0.2339536 0.487457 ]\n5 0.2 [0.        0.1368543 0.5735674]\n5 0.3 [0.        0.0635429 0.6645253]\n5 0.38 [0.        0.0158904 0.8333782]\n5 0.4 [0.        0.0213117 0.611144 ]\n5 0.405 [0.        0.019854  0.6081194]\n5 0.41 [0.        0.0187548 0.5785029]\n5 0.414 [ 0.        -0.0829998  1.0723156]\n8 0.05 [0.        0.3661173 0.3801331]\n8 0.1 [0.        0.2919085 0.4298762]\n8 0.2 [0.        0.1604534 0.5352024]\n8 0.3 [0.        0.0695785 0.6419265]\n8 0.38 [0.        0.0287688 0.736367 ]\n8 0.4 [0.        0.0223163 0.745038 ]\n8 0.405 [0.        0.0208667 0.7507397]\n8 0.41 [0.        0.0194998 0.7543362]\n8 0.414 [  -1.3848587 -120.3960418   23.3201301]\n12 0.05 [0.        0.4240791 0.333345 ]\n12 0.1 [0.        0.3294606 0.3928513]\n12 0.2 [0.        0.1708281 0.515803 ]\n12 0.3 [0.        0.0716624 0.6336694]\n12 0.38 [0.        0.0294845 0.7188812]\n12 0.4 [0.        0.0227867 0.7382271]\n12 0.405 [0.        0.0213084 0.7430587]\n12 0.41 [0.        0.019904  0.7477786]\n12 0.414 [-3.19776051e+24 -1.95024692e+27 -1.14832996e+25]\n16 0.05 [0.        0.4584842 0.3063914]\n16 0.1 [0.        0.3485711 0.3736506]\n16 0.2 [0.        0.1746899 0.5076524]\n16 0.3 [0.        0.072568  0.6297783]\n16 0.38 [0.        0.029815  0.7156172]\n16 0.4 [0.        0.023041  0.7353375]\n16 0.405 [0.        0.0215466 0.7401603]\n16 0.41 [0.        0.0201268 0.744937 ]\n    print(s,q,np.round([m,np.linalg.eigvalsh(H).min(),H[0,1]],7))\n                          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 1359, in eigvalsh\n    w = gufunc(a, signature=signature)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/physics-special/review-venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 150, in _raise_linalgerror_eigenvalues_nonconvergence\n    raise LinAlgError(\"Eigenvalues did not converge\")\nnumpy.linalg.LinAlgError: Eigenvalues did not converge"
+    },
+    {
+      "time_utc": "2026-12-23T12:00:16.991Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.371",
+      "input": "text(await tools.exec_command({cmd:`date; ${load(\"rv\")} - <<'PY'\nimport importlib.util\nprint(importlib.util.find_spec(\"flint\"))\nPY`}))",
+      "returned_utc": "2026-12-23T12:00:17.052Z",
+      "output": "{\"chunk_id\":\"[redacted]\",\"exit_code\":0,\"output\":\"Wed Dec 23 13:00:17 CET 2026\\nNone\\n\"}"
+    },
+    {
+      "time_utc": "2026-12-23T12:00:33.160Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.372",
+      "input": "text(load(\"refs632b\").split('L4325')[0].slice(-1500));await eval(load('wb'))('cc632',{open:[{ref_id:'https://arxiv.org/pdf/2401.15634',lineno:4327}],response_length:'short'})\ntext(load(\"cc632\").split('\\n').filter(l=>/^L43[01234]/.test(l)))",
+      "returned_utc": "2026-12-23T12:00:34.505Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:01:42.176Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.374",
+      "input": "await eval(load('p632'))(`cat > eval632c.py <<'PY'\nfrom eval632b import *\nfor q in [.3,.333333,.35,.375,.38,.382,.385,.39,.395]:\n for s in [3,4,5,6,7]:\n    H,m=test(q,s)\n    print(q,s,m,'eig',round(np.linalg.eigvalsh(H).min(),6), 'LDL', np.diagonal(np.linalg.cholesky(H))[:6]**2 if np.linalg.eigvalsh(H).min()>0 else '-')\nPY\n${load(\"rv\")} eval632c.py`)",
+      "returned_utc": "2026-12-23T12:01:42.371Z",
+      "output": "0.3 3 0.0 eig 0.043473 LDL [1.         0.47297117 0.4483524  0.4714204  0.50367375 0.53104225]\n0.3 4 0.0 eig 0.057412 LDL [1.         0.5303864  0.50781646 0.5201378  0.53779225 0.55302594]\n0.3 5 0.0 eig 0.063543 LDL [1.         0.55840613 0.53737733 0.54436456 0.55542798 0.56528942]\n0.3 6 0.0 eig 0.066669 LDL [1.         0.5734303  0.55465875 0.55902033 0.5665261  0.57339086]\n0.3 7 0.0 eig 0.068456 LDL [1.         0.58228699 0.56577626 0.56875502 0.57413027 0.57913923]\n0.333333 3 0.0 eig 0.028396 LDL [1.         0.41015221 0.3875763  0.41379903 0.44947008 0.47946303]\n0.333333 4 0.0 eig 0.041393 LDL [1.         0.48023059 0.45945193 0.47265754 0.48999288 0.50458314]\n0.333333 5 0.0 eig 0.045886 LDL [1.         0.51348789 0.491328   0.49763947 0.50760811 0.51649939]\n0.333333 6 0.0 eig 0.047826 LDL [1.         0.52938772 0.50812707 0.5115103  0.51795201 0.52396077]\n0.333333 7 0.0 eig 0.04886 LDL [1.         0.5376225  0.51815577 0.52028343 0.52479843 0.52912704]\n0.35 3 0.0 eig 0.019418 LDL [1.         0.36357244 0.33986013 0.36880844 0.41063428 0.44679669]\n0.35 4 0.0 eig 0.033974 LDL [1.         0.44511817 0.42822313 0.44469031 0.46369964 0.47894707]\n0.35 5 0.0 eig 0.038303 LDL [1.         0.48614294 0.46523607 0.47251801 0.4825933  0.49129652]\n0.35 6 0.0 eig 0.039906 LDL [1.         0.5051213  0.48326972 0.48672273 0.49289359 0.49859067]\n0.35 7 0.0 eig 0.040706 LDL [1.         0.51417666 0.49331034 0.49526562 0.4994752  0.5035238 ]\n0.375 3 0.0 eig -0.009587 LDL -\n0.375 4 0.0 eig 0.01546 LDL [1.         0.31891287 0.30994562 0.34705572 0.38991468 0.42273318]\n0.375 5 0.0 eig 0.026708 LDL [1.         0.39571768 0.39367874 0.4171529  0.43640517 0.44938359]\n0.375 6 0.0 eig 0.029497 LDL [1.         0.44400338 0.4321935  0.44284085 0.45209023 0.45888017]\n0.375 7 0.0 eig 0.0303 LDL [1.         0.4682554  0.45013916 0.45484982 0.45997217 0.46419143]\n0.38 3 0.0 eig -0.024635 LDL -\n0.38 4 0.0 eig -0.002561 LDL -\n0.38 5 0.0 eig 0.01589 LDL [1.         0.30548085 0.30890595 0.35303668 0.39627058 0.42593015]\n0.38 6 0.0 eig 0.0257 LDL [1.         0.376591   0.38536668 0.41447615 0.43479137 0.44697218]\n0.38 7 0.0 eig 0.028151 LDL [1.         0.42882084 0.42505767 0.4391761  0.44879096 0.45493879]\n0.382 3 0.0 eig -0.033168 LDL -\n0.382 4 0.0 eig -0.019549 LDL -\n0.382 5 0.0 eig -0.009499 LDL -\n0.382 6 0.0 eig -0.000167 LDL -\n0.382 7 0.0 eig 0.010588 LDL [1.         0.25974848 0.26783458 0.31994349 0.37672551 0.41792036]\n0.385 3 0.0 eig -0.050411 LDL -\n0.385 4 0.0 eig -0.081833 LDL -\n0.385 5 -0.004978497272059179 eig -1.705915 LDL -\n0.385 6 -1.6588726072499895 eig -94.186569 LDL -\n0.385 7 -22.42684789780133 eig -2116.130035 LDL -\n0.39 3 0.0 eig -0.102167 LDL -\n0.39 4 -0.02243354305359313 eig -1.074474 LDL -\n0.39 5 -0.7680087806170162 eig -24.260958 LDL -\n0.39 6 -0.7179626327684423 eig -50.496895 LDL -\n0.39 7 -53.726517636916974 eig -6026.965837 LDL -\n0.395 3 0.0 eig -0.26533 LDL -\n0.395 4 -0.17907979545973296 eig -2.610057 LDL -\n0.395 5 -0.23570344719908942 eig -7.241096 LDL -\n0.395 6 0.0 eig -0.059657 LDL -\n0.395 7 0.0 eig -0.112286 LDL -"
+    },
+    {
+      "time_utc": "2026-12-23T12:01:56.232Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.375",
+      "input": "text((await tools.exec_command({cmd:`date` })).output)",
+      "returned_utc": "2026-12-23T12:01:56.275Z",
+      "output": "Wed Dec 23 13:01:56 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:02:24.512Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.376",
+      "input": "text((await tools.exec_command({cmd:`date` })).output)",
+      "returned_utc": "2026-12-23T12:02:24.568Z",
+      "output": "Wed Dec 23 13:02:24 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:03:09.193Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.378",
+      "input": "await eval(load('p632'))(`cat picolog/tail30.py; date`)",
+      "returned_utc": "2026-12-23T12:03:09.238Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:03:17.939Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.379",
+      "input": "text((await tools.exec_command({cmd:`date; ls problems/PC-90632` })).output)",
+      "returned_utc": "2026-12-23T12:03:17.983Z",
+      "output": "Wed Dec 23 13:03:17 CET 2026\nLICENSE.md\nLICENSES\nlog.md"
+    },
+    {
+      "time_utc": "2026-12-23T12:03:53.722Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.380",
+      "input": "store(\"d632\",\"problems/PC-90632\")\nstore(\"pc632\",`async(cmd,p={})=>{let r=await tools.exec_command({cmd:\"cd \"+load('d632')+\"; \"+cmd,...p});text(r.output);if(r.session_id)text(r.session_id)}`)\nstore(\"ic632\",String.raw`\"\"\"Rational interval certificate for the shared-count Gram construction.\n\nEvery interval is closed, with endpoints measured in 2^-64 units.\nAll inequalities affecting a verdict are integer or rational comparisons.\n\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction as Q\nfrom math import comb, isqrt\n\nU = 1 << 64\nONE = (U, U)\nZERO = (0, 0)\nPEEL = 4\nRAW = 10\nN = 30\nEND = 62\nBAND = 6\n\n\ndef add(x, y):\n    return x[0]+y[0], x[1]+y[1]\n\n\ndef sub(x, y):\n    return x[0]-y[1], x[1]-y[0]\n\n\ndef mul(x, y):\n    corners = (x[0]*y[0], x[0]*y[1], x[1]*y[0], x[1]*y[1])\n    return min(corners)//U, -(-max(corners)//U)\n\n\ndef divide(x, y):\n    if y[0] <= 0:\n        raise ArithmeticError\n    return mul(x, (U*U//y[1], -(-U*U//y[0])))\n\n\ndef sqrt_iv(x):\n    if x[0] < 0:\n        raise ArithmeticError\n    return isqrt(x[0]*U), isqrt(x[1]*U)+1\n\n\ndef powers(x, n):\n    a = [ONE]\n    for j in range(n):\n        a.append(mul(a[-1], x))\n    return a\n\n\n@lru_cache(None)\ndef root(n, m, t):\n    z = isqrt(comb(n, t)*comb(m, t)*U*U)\n    return z, z+1\n\n\n@lru_cache(1024)\ndef bare(endpoint):\n    \"\"\"Bounds on raw H for n>=10 at one exact dyadic q endpoint.\n\n    After cancellation of q^(d/2), the denominator is a Bernstein\n    polynomial with nonincreasing coefficients in the failure count.\n    \"\"\"\n    q = Q(endpoint, U)\n    x, y = q.numerator, q.denominator\n    xp = [x**k for k in range(END+1)]\n    yp = [(y-x)**k for k in range(END+1)]\n    out = {}\n    for n in range(RAW, END):\n        weights = [xp[n-j]*yp[j] for j in range(n+1)]\n        total = y**n\n        for d in range(1, min(BAND, END-n)+1):\n            den = sum(root(n, n+d, j)[0]*w for j, w in enumerate(weights))\n            a = d*(d-1)//2\n            num = U*U*total*xp[a]\n            out[n, n+d] = (num//((den+sum(weights))*y**a),\n                           num//(den*y**a)+1)\n    return out\n\n\ndef early(q):\n    \"\"\"Interval propagation of the four triangular elimination steps.\"\"\"\n    stop = RAW-1+BAND\n    qpow = powers(q, stop*stop//2)\n    ppow = powers(sub(ONE, q), stop)\n    c = [[ONE]*PEEL for n in range(stop+1)]\n    projected = []\n\n    def terms(n, m):\n        return [mul(root(n, m, t), mul(ppow[t], qpow[n-t]))\n                for t in range(n+1)]\n\n    def entry(n, m):\n        d = m-n\n        num = qpow[d*(d-1)//2]\n        vals = terms(n, m)\n        for i, u in enumerate(projected):\n            for t in range(i+1):\n                num = sub(num, mul(vals[t], mul(u[n][t], u[m][t])))\n        den = ZERO\n        for t, val in enumerate(vals):\n            if t < PEEL:\n                val = mul(val, mul(c[n][t], c[m][t]))\n            den = add(den, val)\n        return divide(num, den)\n\n    for i in range(PEEL):\n        u = {}\n        for m in range(i+1, stop+1):\n            # For i=0 the scaled denominator equals one exactly.\n            r = qpow[m*(m-1)//2] if i == 0 else entry(i, m)\n            left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(r, r)))\n            u[m] = [mul(r, c[m][t]) for t in range(i+1)]\n            for t in range(i+1):\n                c[m][t] = mul(left, c[m][t])\n        projected.append(u)\n    return {(n, n+d): entry(n, n+d)\n            for n in range(PEEL, RAW) for d in range(1, BAND+1)}\n\n\ndef prefix(q):\n    \"\"\"Test the 59-by-59 band after subtracting the rowwise uncertainty.\"\"\"\n    H = early(q)\n    lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*99//100]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 18:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\nif __name__ == \"__main__\":\n    print(cover(0, 3*U//8))\n`)\nawait eval(load(\"pc632\"))(`cat > certify.py <<'PY'\n${load('ic632')}\nPY\ntime python3 -B certify.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:03:54.141Z",
+      "output": "9932"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:02.876Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.381",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250}))",
+      "returned_utc": "2026-12-23T12:04:02.909Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:15.803Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.382",
+      "input": "await eval(load('p632'))(`cat > eval632d.py <<'PY'\nfrom eval632b import *\nfor q in [.375,.385,.39,.395,.40,.405,.41]:\n    n=np.arange(12)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    for i in range(5):\n        C=np.sqrt(np.clip(B,0,None))\n        F=C@C.T\n        U=C[i:, :]* (G[i:,i]/F[i:,i])[:,None]\n        U[:,i+1:]=0;P=U@U.T\n        print(round(q,4),i,'F',F[i,i+1],'r_i,i+1',G[i,i+1]/F[i,i+1],'M_n+1',np.round(C[i+1,:i+1],3),'M_n',np.round(C[i,:i+1],3))\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\nPY\n${load(\"rv\")} eval632d.py`)",
+      "returned_utc": "2026-12-23T12:04:15.969Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:18.617Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.578",
+      "input": "await eval(load('auditcmd'))(\"cat ../eval632c.py; ls problems/PC-90632 2>/dev/null || true; cd ../picolog; ls *30*\")",
+      "returned_utc": "2026-12-23T12:04:18.663Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:22.324Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.383",
+      "input": "await eval(load('p632'))(`sed 's/U\\\\[:,i+1:\\\\]=0;/U[:,i+1:]=0;U[:,C[i]==0]=0;/' eval632b.py >eval632e.py; sed 's/from eval632b import/from eval632e import/;s/\\\\.375,\\\\.385,\\\\.39,\\\\.395,\\\\.40,\\\\.405,\\\\.41/.39,.395,.40,.405,.41/;s/U\\\\[:,i+1:\\\\]=0;/U[:,i+1:]=0;U[:,C[i]==0]=0;/' eval632d.py >eval632f.py; ${load(\"rv\")} eval632f.py`)",
+      "returned_utc": "2026-12-23T12:04:22.478Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:25.437Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.579",
+      "input": "await eval(load('auditcmd'))(`cd ../; numerical/bin/python -B - <<'PY'\nfrom eval632b import *\nfor q in [.3,.333333,.35,.375,.38,.382,.385,.39,.395,.4,.405,.41]:\n print(q, [(s,round(v[1],5),round(v[0],5)) for s in range(3,10) if (lambda x: True)(x:=test(q,s)) and (v:=[x[1],np.linalg.eigvalsh(x[0]).min()])])\nPY`)",
+      "returned_utc": "2026-12-23T12:04:25.605Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:38.578Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.384",
+      "input": "await eval(load('p632'))(`cat > eval632g.py <<'PY'\nimport numpy as np\nfrom scipy.special import comb\ndef test(q,s=5,N=30,w=np.zeros(4),pr=False):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    rs=[]\n    for i in range(s):\n        C=np.sqrt(np.clip(B,0,None))\n        vv=C[i:, :]*1\n        vv[:,i+1:]=0\n        if i==1:vv[:,0]=0\n        if i==2:\n            vv[1,0]*=1+w[0];vv[1,1]*=1+w[1];vv[2,0]*=1+w[2];vv[2,1]*=1+w[3]\n        F=vv@C[i]\n        U=vv* (G[i:,i]/F)[:,None]\n        P=U@U.T\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\n        if i>=2:\n            rs.append((U[1:,:i+1]/C[i+1:,:i+1]).max())\n            if pr: print(i,'max',rs[-1],U[1,:i+1]/C[i+1,:i+1],U[2,:i+1]/C[i+2,:i+1])\n        if i>=2 and rs[-1]>=1: return 1-rs[-1],min(rs)\n    C=np.sqrt(np.clip(B[s:],0,None))\n    F=C@C.T\n    H=G[s:,s:]/F\n    return np.linalg.eigvalsh(H).min(),max(rs)\nif __name__=='__main__':\n    from scipy.optimize import differential_evolution\n    for q in [.408,.41,.411,.412,.413,.414]:\n        def loss(u):\n            e,r=test(q,w=u)\n            return -min(e,1-r) if e>0 else -e\n        r=differential_evolution(loss,[(-.20,.2),(-.9,.05),(-1,1.5),(-1,1.5)],popsize=6,seed=1,tol=.01,maxiter=150)\n        print(q,r.x,r.fun,test(q,w=r.x,pr=True))\nPY\n${load(\"rv\")} eval632g.py`)",
+      "returned_utc": "2026-12-23T12:04:39.421Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:39.974Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.581",
+      "input": "text((await tools.exec_command({cmd:\"ls problems/PC-90632; ls -ltr /work/physics-special/*632* | tail -14; date\"})).output)",
+      "returned_utc": "2026-12-23T12:04:40.017Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:43.534Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.582",
+      "input": "text((await tools.exec_command({cmd:\"cat problems/PC-90632/certify.py; cat /work/physics-special/eval632{d,e,f,g}.py\",max_output_tokens:3200})).output)",
+      "returned_utc": "2026-12-23T12:04:43.648Z",
+      "output": "\"\"\"Rational interval certificate for the shared-count Gram construction.\n\nEvery interval is closed, with endpoints measured in 2^-64 units.\nAll inequalities affecting a verdict are integer or rational comparisons.\n\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction as Q\nfrom math import comb, isqrt\n\nU = 1 << 64\nONE = (U, U)\nZERO = (0, 0)\nPEEL = 4\nRAW = 10\nN = 30\nEND = 62\nBAND = 6\n\n\ndef add(x, y):\n    return x[0]+y[0], x[1]+y[1]\n\n\ndef sub(x, y):\n    return x[0]-y[1], x[1]-y[0]\n\n\ndef mul(x, y):\n    corners = (x[0]*y[0], x[0]*y[1], x[1]*y[0], x[1]*y[1])\n    return min(corners)//U, -(-max(corners)//U)\n\n\ndef divide(x, y):\n    if y[0] <= 0:\n        raise ArithmeticError\n    return mul(x, (U*U//y[1], -(-U*U//y[0])))\n\n\ndef sqrt_iv(x):\n    if x[0] < 0:\n        raise ArithmeticError\n    return isqrt(x[0]*U), isqrt(x[1]*U)+1\n\n\ndef powers(x, n):\n    a = [ONE]\n    for j in range(n):\n        a.append(mul(a[-1], x))\n    return a\n\n\n@lru_cache(None)\ndef root(n, m, t):\n    z = isqrt(comb(n, t)*comb(m, t)*U*U)\n    return z, z+1\n\n\n@lru_cache(1024)\ndef bare(endpoint):\n    \"\"\"Bounds on raw H for n>=10 at one exact dyadic q endpoint.\n\n    After cancellation of q^(d/2), the denominator is a Bernstein\n    polynomial with nonincreasing coefficients in the failure count.\n    \"\"\"\n    q = Q(endpoint, U)\n    x, y = q.numerator, q.denominator\n    xp = [x**k for k in range(END+1)]\n    yp = [(y-x)**k for k in range(END+1)]\n    out = {}\n    for n in range(RAW, END):\n        weights = [xp[n-j]*yp[j] for j in range(n+1)]\n        total = y**n\n        for d in range(1, min(BAND, END-n)+1):\n            den = sum(root(n, n+d, j)[0]*w for j, w in enumerate(weights))\n            a = d*(d-1)//2\n            num = U*U*total*xp[a]\n            out[n, n+d] = (num//((den+sum(weights))*y**a),\n                           num//(den*y**a)+1)\n    return out\n\n\ndef early(q):\n    \"\"\"Interval propagation of the four triangular elimination steps.\"\"\"\n    stop = RAW-1+BAND\n    qpow = powers(q, stop*stop//2)\n    ppow = powers(sub(ONE, q), stop)\n    c = [[ONE]*PEEL for n in range(stop+1)]\n    projected = []\n\n    def terms(n, m):\n        return [mul(root(n, m, t), mul(ppow[t], qpow[n-t]))\n                for t in range(n+1)]\n\n    def entry(n, m):\n        d = m-n\n        num = qpow[d*(d-1)//2]\n        vals = terms(n, m)\n        for i, u in enumerate(projected):\n            for t in range(i+1):\n                num = sub(num, mul(vals[t], mul(u[n][t], u[m][t])))\n        den = ZERO\n        for t, val in enumerate(vals):\n            if t < PEEL:\n                val = mul(val, mul(c[n][t], c[m][t]))\n            den = add(den, val)\n        return divide(num, den)\n\n    for i in range(PEEL):\n        u = {}\n        for m in range(i+1, stop+1):\n            # For i=0 the scaled denominator equals one exactly.\n            r = qpow[m*(m-1)//2] if i == 0 else entry(i, m)\n            left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(r, r)))\n            u[m] = [mul(r, c[m][t]) for t in range(i+1)]\n            for t in range(i+1):\n                c[m][t] = mul(left, c[m][t])\n        projected.append(u)\n    return {(n, n+d): entry(n, n+d)\n            for n in range(PEEL, RAW) for d in range(1, BAND+1)}\n\n\ndef prefix(q):\n    \"\"\"Test the 59-by-59 band after subtracting the rowwise uncertainty.\"\"\"\n    H = early(q)\n    lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*99//100]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 18:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\nif __name__ == \"__main__\":\n    print(cover(0, 3*U//8))\n\nfrom eval632b import *\nfor q in [.375,.385,.39,.395,.40,.405,.41]:\n    n=np.arange(12)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    for i in range(5):\n        C=np.sqrt(np.clip(B,0,None))\n        F=C@C.T\n        U=C[i:, :]* (G[i:,i]/F[i:,i])[:,None]\n        U[:,i+1:]=0;P=U@U.T\n        print(round(q,4),i,'F',F[i,i+1],'r_i,i+1',G[i,i+1]/F[i,i+1],'M_n+1',np.round(C[i+1,:i+1],3),'M_n',np.round(C[i,:i+1],3))\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\nimport numpy as np\nfrom scipy.special import comb\ndef test(q,s=2,N=70):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    for i in range(s):\n        C=np.sqrt(np.clip(B,0,None))\n        F=C@C.T\n        U=C[i:, :]* (G[i:,i]/F[i:,i])[:,None]\n        U[:,i+1:]=0;U[:,C[i]==0]=0;P=U@U.T\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\n    C=np.sqrt(np.clip(B[s:],0,None))\n    F=C@C.T\n    H=G[s:,s:]/F\n    return H,np.nanmin(B[s:])\nif __name__=='__main__':\n    for s in [2,3,4,5,8,12,16,24,32,48]:\n      for q in [.05,.1,.2,.3,.38,.4,.405,.41,.414]:\n        H,m=test(q,s)\n        print(s,q,np.round([m,np.linalg.eigvalsh(H).min(),H[0,1]],7))\nfrom eval632e import *\nfor q in [.39,.395,.40,.405,.41]:\n    n=np.arange(12)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    for i in range(5):\n        C=np.sqrt(np.clip(B,0,None))\n        F=C@C.T\n        U=C[i:, :]* (G[i:,i]/F[i:,i])[:,None]\n        U[:,i+1:]=0;U[:,C[i]==0]=0;P=U@U.T\n        print(round(q,4),i,'F',F[i,i+1],'r_i,i+1',G[i,i+1]/F[i,i+1],'M_n+1',np.round(C[i+1,:i+1],3),'M_n',np.round(C[i,:i+1],3))\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\nimport numpy as np\nfrom scipy.special import comb\ndef test(q,s=5,N=30,w=np.zeros(4),pr=False):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    rs=[]\n    for i in range(s):\n        C=np.sqrt(np.clip(B,0,None))\n        vv=C[i:, :]*1\n        vv[:,i+1:]=0\n        if i==1:vv[:,0]=0\n        if i==2:\n            vv[1,0]*=1+w[0];vv[1,1]*=1+w[1];vv[2,0]*=1+w[2];vv[2,1]*=1+w[3]\n        F=vv@C[i]\n        U=vv* (G[i:,i]/F)[:,None]\n        P=U@U.T\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\n        if i>=2:\n            rs.append((U[1:,:i+1]/C[i+1:,:i+1]).max())\n            if pr: print(i,'max',rs[-1],U[1,:i+1]/C[i+1,:i+1],U[2,:i+1]/C[i+2,:i+1])\n        if i>=2 and rs[-1]>=1: return 1-rs[-1],min(rs)\n    C=np.sqrt(np.clip(B[s:],0,None))\n    F=C@C.T\n    H=G[s:,s:]/F\n    return np.linalg.eigvalsh(H).min(),max(rs)\nif __name__=='__main__':\n    from scipy.optimize import differential_evolution\n    for q in [.408,.41,.411,.412,.413,.414]:\n        def loss(u):\n            e,r=test(q,w=u)\n            return -min(e,1-r) if e>0 else -e\n        r=differential_evolution(loss,[(-.20,.2),(-.9,.05),(-1,1.5),(-1,1.5)],popsize=6,seed=1,tol=.01,maxiter=150)\n        print(q,r.x,r.fun,test(q,w=r.x,pr=True))"
+    },
+    {
+      "time_utc": "2026-12-23T12:04:44.803Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.385",
+      "input": "await eval(load('p632'))(`${load('rv')} - <<'PY'\nfrom eval632g import *\nfor w in [(0,0,-1,1),(0,0,-1,1.25),(0,0,-.75,1.25),(0,0,-.5,1.25)]:\n print(w)\n for q in [.375,.4,.405,.41,.411,211/512,.4125,.413]:\n    print(q,[(round(float(e),4),round(float(r),5)) for e,r in (test(q,s=s,w=w) for s in [4,5,6])])\nPY\ndate`)",
+      "returned_utc": "2026-12-23T12:04:44.958Z",
+      "output": "(0, 0, -1, 1)\n0.375 [(0.0271, 0.87197), (0.0291, 0.87197), (0.0301, 0.87197)]\n0.4 [(0.0196, 0.92779), (0.0213, 0.92779), (0.022, 0.92779)]\n0.405 [(0.018, 0.94552), (0.0198, 0.94552), (0.0206, 0.94552)]\n0.41 [(0.0153, 0.97029), (0.0182, 0.97029), (0.0192, 0.97029)]\n0.411 [(0.0133, 0.97705), (0.0176, 0.97705), (0.0188, 0.97705)]\n0.412109375 [(0.003, 0.98607), (0.0132, 0.98607), (0.0176, 0.98607)]\n0.4125 [(-0.0171, 0.98985), (-0.0166, 0.98985), (-0.028, 0.98985)]\n0.413 [(-0.4476, 0.99705), (-0.4376, 0.99543), (-0.4376, 0.99543)]\n(0, 0, -1, 1.25)\n0.375 [(0.0271, 0.87197), (0.0291, 0.87197), (0.0301, 0.87197)]\n0.4 [(0.0196, 0.92779), (0.0213, 0.92779), (0.022, 0.92779)]\n0.405 [(0.018, 0.94552), (0.0198, 0.94552), (0.0206, 0.94552)]\n0.41 [(0.0157, 0.97029), (0.0183, 0.97029), (0.0192, 0.97029)]\n0.411 [(0.0146, 0.97705), (0.0178, 0.97705), (0.0189, 0.97705)]\n0.412109375 [(0.0111, 0.98607), (0.0167, 0.98607), (0.0184, 0.98607)]\n0.4125 [(0.0068, 0.98985), (0.015, 0.98985), (0.018, 0.98985)]\n0.413 [(-0.0276, 0.99543), (-0.0523, 0.99543), (-0.4249, 0.99543)]\n(0, 0, -0.75, 1.25)\n0.375 [(0.0271, 0.87197), (0.0291, 0.87197), (0.0301, 0.87197)]\n0.4 [(0.0196, 0.92779), (0.0213, 0.92779), (0.022, 0.92779)]\n0.405 [(0.0181, 0.94552), (0.0198, 0.94552), (0.0206, 0.94552)]\n0.41 [(0.0156, 0.97029), (0.0183, 0.97029), (0.0192, 0.97029)]\n0.411 [(0.0142, 0.97705), (0.0177, 0.97705), (0.0189, 0.97705)]\n0.412109375 [(0.0084, 0.98607), (0.0158, 0.98607), (0.0182, 0.98607)]\n0.4125 [(-0.0009, 0.98985), (0.0101, 0.98985), (0.0165, 0.98985)]\n0.413 [(-0.1064, 0.99543), (-0.0556, 0.97421), (-0.0556, 0.97421)]\n(0, 0, -0.5, 1.25)\n0.375 [(0.027, 0.87197), (0.0291, 0.87197), (0.0301, 0.87197)]\n0.4 [(0.0196, 0.92779), (0.0212, 0.92779), (0.022, 0.92779)]\n0.405 [(0.018, 0.94552), (0.0198, 0.94552), (0.0206, 0.94552)]\n0.41 [(0.015, 0.97029), (0.0181, 0.97029), (0.0192, 0.97029)]\n0.411 [(0.0128, 0.97705), (0.0174, 0.97705), (0.0188, 0.97705)]\n0.412109375 [(0.0009, 0.98607), (0.0118, 0.98607), (0.0172, 0.98607)]\n0.4125 [(-0.0217, 0.98985), (-0.0299, 0.98985), (-0.0936, 0.98985)]\n0.413 [(-0.6097, 0.99922), (-0.604, 0.99543), (-0.604, 0.99543)]\nWed Dec 23 13:04:44 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:13.351Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.585",
+      "input": "text(343*(.375**(39/2))/(.625**3))",
+      "returned_utc": "2026-12-23T12:05:13.392Z",
+      "output": "0.000006938471179680618"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:14.602Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.387",
+      "input": "store(\"ic632b\",load(\"ic632\").replace(\"RAW = 10\",\"RAW = 12\").replace(\"N = 30\\nEND = 62\\nBAND = 6\",\"N = 56\\nEND = 104\\nBAND = 7\\nLIMIT = U*211//512\").replace(\"n>=10\",\"n>=12\").replace(\"59-by-59\",\"101-by-101\").replace(\"U*99//100\",\"U*199//200\").replace(\"3*U//8\",\"LIMIT\").replace(\"    def entry(n, m):\",`    def bias(i, m, t):\n        if i == 1 and t == 0:\n            return ZERO\n        if i == 2 and m == 4:\n            z = (0, 9*U//4, U)[t]\n            return z, z\n        return ONE\n\n    def entry(n, m):`).replace(\"            den = add(den, val)\",`            if n < PEEL:\n                val = mul(val, bias(n, m, t))\n            den = add(den, val)`).replace(`            left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(r, r)))\n            u[m] = [mul(r, c[m][t]) for t in range(i+1)]\n            for t in range(i+1):\n                c[m][t] = mul(left, c[m][t])`,`            u[m] = []\n            for t in range(i+1):\n                h = mul(r, bias(i, m, t))\n                left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(h, h)))\n                u[m].append(mul(h, c[m][t]))\n                c[m][t] = mul(left, c[m][t])`))\nawait eval(load(\"pc632\"))(`cat > certify.py <<'PY'\n${load('ic632b')}\nPY\ntime python3 -B certify.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:05:15.021Z",
+      "output": "69814"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:19.758Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.586",
+      "input": "let r=await tools.web__run({open:[{ref_id:'https://github.com/OpenRSI-Foundation/physics-commons/issues/5031'}],search_query:[{q:'site:github.com/OpenRSI-Foundation/physics-commons \"90632\" dephasing channel Mele'},{q:'\"loss-dephasing channel\" \"antidegradability\" 2026 energy constrained loss bosonic conjecture'}],response_length:'long'});text(r.split('\\n').filter(l=>l.includes(\"https\")||/threshold|conjecture 40/.test(l.toLowerCase())).map(x=>x.slice(0,200)).slice(0,28))",
+      "returned_utc": "2026-12-23T12:05:21.750Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:27.276Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.389",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\"}))\nawait eval(load('p632'))(`sed 's/25/25/g;s/n=30/n=56/;s/\\\\.375/\\\\.41211/g;s/\\\\.01\\\\x27/\\\\.004\\\\x27/' picolog/tail30.py >tt632.py; cat tt632.py; python3 -B tt632.py; date`)",
+      "returned_utc": "2026-12-23T12:05:27.353Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:30.960Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.587",
+      "input": "let r=load('lossConj');text(r.replace(/^L\\d+@P\\d+: /gm,'').replace(/\\n/g,' ').match(/.{0,140}?(?:Conjecture 40|Theorem 39|Theorem 38|sqrt|0.41).{0,540}/ig)?.slice(-8));let m=await tools.web__run({find:[{ref_id:'https://magazine.gewu-lab.ai/en/problems/phys-orp-1246',pattern:'dephasing'},{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:'0.41'}],response_length:'long'});text(m.replace(/^L\\d+@P\\d+: /gm,'').replace(/\\n/g,' ').match(/.{0,190}?(?:0.41|dephasing).{0,450}/ig)?.slice(0,6));store('loss_41',m)",
+      "returned_utc": "2026-12-23T12:05:33.933Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:31.793Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.390",
+      "input": "store(\"ic632c\",load(\"ic632b\").replace(\"1 << 64\",\"1 << 192\").replace(\"2^-64\",\"2^-192\"))\nawait eval(load(\"pc632\"))(`cat > certify.py <<'PY'\n${load('ic632c')}\nPY\ntime python3 -B certify.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:05:32.210Z",
+      "output": "27288"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:38.038Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.391",
+      "input": "await eval(load(\"wb\"))(\"jacobi632\",{find:[{ref_id:'https://dlmf.nist.gov/20.5',pattern:'Jacobi’s Triple Product'}],response_length:'short'})\ntext(load(\"jacobi632\").slice(0,2000))\ntext(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:500}))",
+      "returned_utc": "2026-12-23T12:05:39.364Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:39.357Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.588",
+      "input": "let r=await tools.web__run({find:[{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:'qutrit'},{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:'Theorem 38'},{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:'Theorem 37'}],response_length:'long'});text(r.replace(/^L\\d+@P\\d+: /gm,'').replace(/\\n/g,' ').match(/.{0,220}?(?:qutrit|Theorem 3[789]|Lemma 3[789]).{0,490}/ig)?.slice(-12))",
+      "returned_utc": "2026-12-23T12:05:40.833Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:42.497Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.542",
+      "input": "await eval(load('sh'))(\"cat problems/PC-90632/certify.py; head -10 problems/PC-90632/log.md\",1650)",
+      "returned_utc": "2026-12-23T12:05:42.542Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:05:57.838Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.392",
+      "input": "text(load(\"jacobi632\").split('\\n').filter(l=>l.includes(\"20.5.9\")||l.includes(\"20.5.10\")))\nawait eval(load('pc632'))(`python3 -B - <<'PY'\nq=211/512\nprint('zeta',2400*q**36)\nprint('d8',2*(1-q)**-11*(q**28+2400*q**32)/(1-q**8))\nprint('loc',10/(96**2)*sum(d**2*q**(d*(d-1)//2) for d in range(1,8)))\nimport math\nprint('gamma',-math.log(q))\nPY\ndate`)",
+      "returned_utc": "2026-12-23T12:05:57.916Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:07.351Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.393",
+      "input": "text(load(\"ic632c\"))",
+      "returned_utc": "2026-12-23T12:06:07.375Z",
+      "output": "\"\"\"Rational interval certificate for the shared-count Gram construction.\n\nEvery interval is closed, with endpoints measured in 2^-192 units.\nAll inequalities affecting a verdict are integer or rational comparisons.\n\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction as Q\nfrom math import comb, isqrt\n\nU = 1 << 192\nONE = (U, U)\nZERO = (0, 0)\nPEEL = 4\nRAW = 12\nN = 56\nEND = 104\nBAND = 7\nLIMIT = U*211//512\n\n\ndef add(x, y):\n    return x[0]+y[0], x[1]+y[1]\n\n\ndef sub(x, y):\n    return x[0]-y[1], x[1]-y[0]\n\n\ndef mul(x, y):\n    corners = (x[0]*y[0], x[0]*y[1], x[1]*y[0], x[1]*y[1])\n    return min(corners)//U, -(-max(corners)//U)\n\n\ndef divide(x, y):\n    if y[0] <= 0:\n        raise ArithmeticError\n    return mul(x, (U*U//y[1], -(-U*U//y[0])))\n\n\ndef sqrt_iv(x):\n    if x[0] < 0:\n        raise ArithmeticError\n    return isqrt(x[0]*U), isqrt(x[1]*U)+1\n\n\ndef powers(x, n):\n    a = [ONE]\n    for j in range(n):\n        a.append(mul(a[-1], x))\n    return a\n\n\n@lru_cache(None)\ndef root(n, m, t):\n    z = isqrt(comb(n, t)*comb(m, t)*U*U)\n    return z, z+1\n\n\n@lru_cache(1024)\ndef bare(endpoint):\n    \"\"\"Bounds on raw H for n>=12 at one exact dyadic q endpoint.\n\n    After cancellation of q^(d/2), the denominator is a Bernstein\n    polynomial with nonincreasing coefficients in the failure count.\n    \"\"\"\n    q = Q(endpoint, U)\n    x, y = q.numerator, q.denominator\n    xp = [x**k for k in range(END+1)]\n    yp = [(y-x)**k for k in range(END+1)]\n    out = {}\n    for n in range(RAW, END):\n        weights = [xp[n-j]*yp[j] for j in range(n+1)]\n        total = y**n\n        for d in range(1, min(BAND, END-n)+1):\n            den = sum(root(n, n+d, j)[0]*w for j, w in enumerate(weights))\n            a = d*(d-1)//2\n            num = U*U*total*xp[a]\n            out[n, n+d] = (num//((den+sum(weights))*y**a),\n                           num//(den*y**a)+1)\n    return out\n\n\ndef early(q):\n    \"\"\"Interval propagation of the four triangular elimination steps.\"\"\"\n    stop = RAW-1+BAND\n    qpow = powers(q, stop*stop//2)\n    ppow = powers(sub(ONE, q), stop)\n    c = [[ONE]*PEEL for n in range(stop+1)]\n    projected = []\n\n    def terms(n, m):\n        return [mul(root(n, m, t), mul(ppow[t], qpow[n-t]))\n                for t in range(n+1)]\n\n    def bias(i, m, t):\n        if i == 1 and t == 0:\n            return ZERO\n        if i == 2 and m == 4:\n            z = (0, 9*U//4, U)[t]\n            return z, z\n        return ONE\n\n    def entry(n, m):\n        d = m-n\n        num = qpow[d*(d-1)//2]\n        vals = terms(n, m)\n        for i, u in enumerate(projected):\n            for t in range(i+1):\n                num = sub(num, mul(vals[t], mul(u[n][t], u[m][t])))\n        den = ZERO\n        for t, val in enumerate(vals):\n            if t < PEEL:\n                val = mul(val, mul(c[n][t], c[m][t]))\n            if n < PEEL:\n                val = mul(val, bias(n, m, t))\n            den = add(den, val)\n        return divide(num, den)\n\n    for i in range(PEEL):\n        u = {}\n        for m in range(i+1, stop+1):\n            # For i=0 the scaled denominator equals one exactly.\n            r = qpow[m*(m-1)//2] if i == 0 else entry(i, m)\n            u[m] = []\n            for t in range(i+1):\n                h = mul(r, bias(i, m, t))\n                left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(h, h)))\n                u[m].append(mul(h, c[m][t]))\n                c[m][t] = mul(left, c[m][t])\n        projected.append(u)\n    return {(n, n+d): entry(n, n+d)\n            for n in range(PEEL, RAW) for d in range(1, BAND+1)}\n\n\ndef prefix(q):\n    \"\"\"Test the 101-by-101 band after subtracting the rowwise uncertainty.\"\"\"\n    H = early(q)\n    lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*199//200]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 18:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\nif __name__ == \"__main__\":\n    print(cover(0, LIMIT))"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:09.361Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.590",
+      "input": "await eval(load('auditcmd'))(`cd ../picolog; ../numerical/bin/python -B - <<'PY'\nfrom exp906 import *\nd=np.arange(1,7)\nfor a,c in [(.375,.39),(.39,.4),(.4,.405),(.405,211/512),(.41,211/512)]:\n i=np.arange(1,100);m=np.prod((1-c**i)*(1-c**(i-.5))**2);print(a,c,'Gmin',m,'Gcoef',m*np.sqrt(c)/(1-np.sqrt(c))**2)\n F=make(a,60)[0];F=F@F.T\n n=30; z=c**(d*d*.5)*(1/F[n,n+d]-1);print(z,'neg lower',m-2*z[::2].sum(),'pos loss',sum((z*d*d)[1::2]))\nPY`)",
+      "returned_utc": "2026-12-23T12:06:09.519Z",
+      "output": "0.375 0.39 Gmin 0.02736055572678195 Gcoef 0.12118165293194318\n[4.41281968e-03 4.27144692e-03 9.13267510e-04 6.05706405e-05\n 1.38593239e-06 1.14705338e-08] neg lower 0.01670560948448356 pos loss 0.018055330873017094\n0.39 0.4 Gmin 0.023996848089662844 Gcoef 0.11234775979911361\n[4.18466428e-03 4.20489077e-03 9.56822142e-04 6.92421648e-05\n 1.77234772e-06 1.68233235e-08] neg lower 0.013710330558929945 pos loss 0.017928043365738257\n0.4 0.405 Gmin 0.02243739376760634 Gcoef 0.1080047517574492\n[4.03258506e-03 4.12675808e-03 9.68058314e-04 7.31044576e-05\n 1.97657367e-06 2.00610964e-08] neg lower 0.012432153877754528 pos loss 0.01767742585395228\n0.405 0.412109375 Gmin 0.020353925728438645 Gcoef 0.101926042823004\n[3.98148599e-03 4.18147272e-03 1.02420001e-03 8.21666600e-05\n 2.40126093e-06 2.68016602e-08] neg lower 0.010337751208707432 pos loss 0.018041522285661846\n0.41 0.412109375 Gmin 0.020353925728438645 Gcoef 0.101926042823004\n[3.89736904e-03 4.09241713e-03 1.00209284e-03 8.03601533e-05\n 2.34723379e-06 2.61818652e-08] neg lower 0.01055030749223363 pos loss 0.017656373517289027"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:28.269Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.592",
+      "input": "store(\"tail411\",load('tail30').split(\"for a,c\")[0]+`for a,c in zip(map(F,['.375','.39','.4','.405']),map(F,['.39','.4','.405','211/512'])):\n n=30\n E={d:sqrthi(c**(d*d))*(1/fm(n,n+d,a)-1) for d in range(1,6)}\n normloss=2*(sum(E[d] for d in [1,3,5])+c**15/(1-c**6))\n gradloss=sum(d*d*E[d] for d in [2,4])\n g=minjacobi(c)\n coeff=g*sqrtlo(a)/(1-sqrtlo(a))**2\n print(a,c,float(g-normloss),float(coeff),float(gradloss))\n assert g-normloss>F('.01030') and coeff>F('.090') and gradloss<F('.019')\n`)\nawait eval(load('auditcmd'))(\"cat > ../picolog/tail411.py <<'PY'\\n\"+load('tail411')+\"PY\\npython3.11 -B ../picolog/tail411.py\");text((await tools.exec_command({cmd:\"wc -l problems/PC-90632/*md problems/PC-90632/certify.py; grep -nE 'def |PEEL|END |upper|N =' problems/PC-90632/certify.py | tail -40; date\"})).output)",
+      "returned_utc": "2026-12-23T12:06:28.358Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:32.111Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.593",
+      "input": "text((await tools.exec_command({cmd:\"cat problems/PC-90632/certify.py\",max_output_tokens:1800})).output)",
+      "returned_utc": "2026-12-23T12:06:32.177Z",
+      "output": "\"\"\"Rational interval certificate for the shared-count Gram construction.\n\nEvery interval is closed, with endpoints measured in 2^-192 units.\nAll inequalities affecting a verdict are integer or rational comparisons.\n\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction as Q\nfrom math import comb, isqrt\n\nU = 1 << 192\nONE = (U, U)\nZERO = (0, 0)\nPEEL = 4\nRAW = 12\nN = 56\nEND = 104\nBAND = 7\nLIMIT = U*211//512\n\n\ndef add(x, y):\n    return x[0]+y[0], x[1]+y[1]\n\n\ndef sub(x, y):\n    return x[0]-y[1], x[1]-y[0]\n\n\ndef mul(x, y):\n    corners = (x[0]*y[0], x[0]*y[1], x[1]*y[0], x[1]*y[1])\n    return min(corners)//U, -(-max(corners)//U)\n\n\ndef divide(x, y):\n    if y[0] <= 0:\n        raise ArithmeticError\n    return mul(x, (U*U//y[1], -(-U*U//y[0])))\n\n\ndef sqrt_iv(x):\n    if x[0] < 0:\n        raise ArithmeticError\n    return isqrt(x[0]*U), isqrt(x[1]*U)+1\n\n\ndef powers(x, n):\n    a = [ONE]\n    for j in range(n):\n        a.append(mul(a[-1], x))\n    return a\n\n\n@lru_cache(None)\ndef root(n, m, t):\n    z = isqrt(comb(n, t)*comb(m, t)*U*U)\n    return z, z+1\n\n\n@lru_cache(1024)\ndef bare(endpoint):\n    \"\"\"Bounds on raw H for n>=12 at one exact dyadic q endpoint.\n\n    After cancellation of q^(d/2), the denominator is a Bernstein\n    polynomial with nonincreasing coefficients in the failure count.\n    \"\"\"\n    q = Q(endpoint, U)\n    x, y = q.numerator, q.denominator\n    xp = [x**k for k in range(END+1)]\n    yp = [(y-x)**k for k in range(END+1)]\n    out = {}\n    for n in range(RAW, END):\n        weights = [xp[n-j]*yp[j] for j in range(n+1)]\n        total = y**n\n        for d in range(1, min(BAND, END-n)+1):\n            den = sum(root(n, n+d, j)[0]*w for j, w in enumerate(weights))\n            a = d*(d-1)//2\n            num = U*U*total*xp[a]\n            out[n, n+d] = (num//((den+sum(weights))*y**a),\n                           num//(den*y**a)+1)\n    return out\n\n\ndef early(q):\n    \"\"\"Interval propagation of the four triangular elimination steps.\"\"\"\n    stop = RAW-1+BAND\n    qpow = powers(q, stop*stop//2)\n    ppow = powers(sub(ONE, q), stop)\n    c = [[ONE]*PEEL for n in range(stop+1)]\n    projected = []\n\n    def terms(n, m):\n        return [mul(root(n, m, t), mul(ppow[t], qpow[n-t]))\n                for t in range(n+1)]\n\n    def bias(i, m, t):\n        if i == 1 and t == 0:\n            return ZERO\n        if i == 2 and m == 4:\n            z = (0, 9*U//4, U)[t]\n            return z, z\n        return ONE\n\n    def entry(n, m):\n        d = m-n\n        num = qpow[d*(d-1)//2]\n        vals = terms(n, m)\n        for i, u in enumerate(projected):\n            for t in range(i+1):\n                num = sub(num, mul(vals[t], mul(u[n][t], u[m][t])))\n        den = ZERO\n        for t, val in enumerate(vals):\n            if t < PEEL:\n                val = mul(val, mul(c[n][t], c[m][t]))\n            if n < PEEL:\n                val = mul(val, bias(n, m, t))\n            den = add(den, val)\n        return divide(num, den)\n\n    for i in range(PEEL):\n        u = {}\n        for m in range(i+1, stop+1):\n            # For i=0 the scaled denominator equals one exactly.\n            r = qpow[m*(m-1)//2] if i == 0 else entry(i, m)\n            u[m] = []\n            for t in range(i+1):\n                h = mul(r, bias(i, m, t))\n                left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(h, h)))\n                u[m].append(mul(h, c[m][t]))\n                c[m][t] = mul(left, c[m][t])\n        projected.append(u)\n    return {(n, n+d): entry(n, n+d)\n            for n in range(PEEL, RAW) for d in range(1, BAND+1)}\n\n\ndef prefix(q):\n    \"\"\"Test the 101-by-101 band after subtracting the rowwise uncertainty.\"\"\"\n    H = early(q)\n    lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*199//200]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 18:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\nif __name__ == \"__main__\":\n    print(cover(0, LIMIT))"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:32.911Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.394",
+      "input": "store(\"ic632d\",load(\"ic632c\").split('if __name__')[0]+String.raw`\ndef sqrt_lo(x):\n    return Q(isqrt((x * U**2).__floor__()), U)\n\n\ndef sqrt_hi(x):\n    return sqrt_lo(x)+Q(1, U)\n\n\ndef jacobi(q):\n    \"\"\"Lower bound on the minimum symbol of the Toeplitz Gram matrix.\"\"\"\n    z = Q(1)\n    for i in range(1, 21):\n        z *= (1-q**i)*(1-sqrt_hi(q**(2*i-1)))**2\n    return z*(1-(q**21+2*sqrt_hi(q**41))/(1-q))\n\n\ndef fidelity(n, m, q):\n    return sum(sqrt_lo(comb(n, t)*comb(m, t) * (1-q)**(2*t) * q**(n+m-2*t))\n               for t in range(n+1))\n\n\ndef tail():\n    q = Q(LIMIT, U)\n    assert (1-q)**-3 < 6\n    zeta = 2400*q**36\n    assert zeta < Q(1, 10**10)\n    r = (zeta+2*zeta**2)/(1-2*zeta**2)\n    assert r < Q(1, 10**9)\n    assert (1-q)**11 < 1-2*zeta**2\n    distant = 2*(1-q)**(-11)*(q**28+2400*q**32)/(1-q**8)\n    assert distant < Q(1, 10**6)\n    perturbation = 2*BAND*r+distant\n    assert perturbation < Q(2, 10**6)\n    print(\"Entry replacement and band truncation together cost < 0.000002.\")\n\n    # For q <= 1/10 use only the off-diagonal row sum.\n    p = Q(1, 10)\n    rows = 2*(sqrt_hi((1+N*p)/(1+N)) + p/(1-p**2))\n    assert rows < Q(19, 20)\n    print(\"Tail from n=56 for q <= 1/10 has lower bound 0.05.\")\n    cuts = [p, Q(1, 5), Q(3, 10), Q(17, 50), q]\n    for a, b in zip(cuts, cuts[1:]):\n        z = jacobi(b)\n        err = 2*sum(sqrt_hi(b**(d*d))*(1/fidelity(N, N+d, a)-1)\n                    for d in range(1, BAND+1))\n        err += 2*b**28/(1-b**8)\n        margin = z-err\n        assert margin > Q(1, 200)\n        print(f\"Tail {a} to {b}, lower bound {int(10**6*margin)}/10^6.\")\n\n    # pi^2 < 10, and only the uncorrected off-diagonals can see the transition.\n    assert N+1-BAND >= RAW\n    loc = Q(10, 4*(END-N)**2)*sum(\n        d*d*q**(d*(d-1)//2) for d in range(1, BAND+1))\n    assert loc < Q(37, 10000)\n    assert Q(1, 200)-loc-perturbation > Q(13, 10000)\n    # e^0.89 > 512/211 by a lower Taylor sum.\n    x = Q(89, 100)\n    z = Q(1)\n    for k in range(8, 0, -1):\n        z = 1+z*x/k\n    assert q*z > 1\n    print(\"Localization costs < 0.0037. Infinite Gram lower bound > 0.0013.\")\n    print(\"exp(-0.89) < 211/512.\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O so that all exact checks execute.\")\n    leaves, depth = cover(0, LIMIT)\n    print(f\"q from 0 to 211/512 covered by {leaves} boxes, max split depth {depth}.\")\n    print(\"Four eliminations valid. Prefix n=4..104 of the band matrix >= I/200.\")\n    tail()\n`)\nawait eval(load(\"pc632\"))(`cat > certify.py <<'PY'\n${load('ic632d')}\nPY\ntime python3 -I -B certify.py;date`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:06:33.330Z",
+      "output": "52366"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:37.369Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.395",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:1000}))\ntext((await tools.exec_command({cmd:`date` })).output)",
+      "returned_utc": "2026-12-23T12:06:39.325Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:40.106Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.594",
+      "input": "store(\"tail56\",load('tail30').replace(`['.1','.2','.3','.34']`,`['.1','.2','.3','.34','.375','.4']`).replace(`['.2','.3','.34','.375']`,`['.2','.3','.34','.375','.4','211/512']`).replace(/n=30/g,\"n=56\").replace('comb(30,j)','comb(56,j)').replace('c**(30-j)','c**(56-j)').replace(`F('.01')`,`F('.008')`));await eval(load('auditcmd'))(\"cat > ../picolog/tail56.py <<'PY'\\n\"+load('tail56')+\"PY\\npython3.11 -B ../picolog/tail56.py\")",
+      "returned_utc": "2026-12-23T12:06:40.178Z",
+      "output": "1/10 1/5 1.2962764850656027e-33 0.027920680240328632 0.18414684183106186 0.15622616159073324\n1/5 3/10 1.8875201107107292e-24 0.017591559677828297 0.07581241816801855 0.05822085849019026\n3/10 17/50 1.2086227938261673e-21 0.011835231238051087 0.049779782294716274 0.037944551056665186\n17/50 3/8 1.8562639634283618e-19 0.011300360751416891 0.033058023903118176 0.021757663151701283\n3/8 2/5 5.041979864480244e-18 0.010707276340800613 0.023996848089615025 0.013289571748814413\n2/5 211/512 2.308645444247586e-17 0.01010551251145337 0.02035392572838321 0.010248413216929842"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:47.730Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.596",
+      "input": "await eval(load('auditcmd'))(\"ls -ltr ../*632* | tail -14; date\")",
+      "returned_utc": "2026-12-23T12:06:47.785Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:06:53.909Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.597",
+      "input": "await eval(load('auditcmd'))(\"cat ../tt632.py; ls ../numerical/lib/python3.12/site-packages | grep cvx\")",
+      "returned_utc": "2026-12-23T12:06:53.947Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:07:07.984Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.598",
+      "input": "store(\"x632\",`import numpy as np\nfrom scipy.special import comb\nfrom scipy.linalg import eigvalsh\nfrom scipy.optimize import minimize\nQ=np.sqrt(2)-1\ndef test(q,s=5,N=12,w=None,verbose=False):\n n=np.arange(N)\n G=q**((n-n[:,None])**2/2)\n B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n if w is None:w={}\n rs=[]\n for i in range(s):\n  C=np.sqrt(np.clip(B,0,None))\n  vv=C[i:, :]*1\n  vv[:,i+1:]=0\n  if i==1:vv[:,0]=0\n  for (k,m),v in w.items():\n   if k==i:vv[m-i,:i+1]*=v\n  F=vv@C[i]\n  U=vv* (G[i:,i]/F)[:,None]\n  P=U@U.T\n  G[i:,i:]-=P\n  B[i:,:]-=U**2\n  if i>=2:\n   v=U[1:,:i+1]/C[i+1:,:i+1]\n   rs.append(abs(v).max())\n   if verbose: print(i,'max',rs[-1],'bias',v[:2,:], 'C_i',C[i,:i+1])\n   if rs[-1]>=1:return 1-rs[-1],1-rs[-1]\n C=np.sqrt(np.clip(B[s:],0,None))\n F=C@C.T\n H=G[s:,s:]/F\n return eigvalsh(H)[0],1-max(rs)\nif __name__=='__main__':\n for q in [.412,.413,.414,Q]:\n  w={(2,4):[0,2.25,1]}\n  print(q,test(q,4,w=w,verbose=True))\n`);await eval(load('auditcmd'))(\"cat > ../picolog/x632.py <<'PY'\\n\"+load('x632')+\"PY\\n../numerical/bin/python -B ../picolog/x632.py\")",
+      "returned_utc": "2026-12-23T12:07:08.203Z",
+      "output": "2 max 0.9850838603806333 bias [[0.98508386 0.98508386 0.98508386]\n [0.         0.89747994 0.39887997]] C_i [0.37540774 0.03893011 0.588     ]\n3 max 0.877415623212531 bias [[0.87741562 0.87741562 0.87741562 0.87741562]\n [0.41104434 0.41104434 0.41104434 0.41104434]] C_i [0.04539404 0.08724061 0.11248749 0.45088521]\n0.412 (np.float64(0.013172777296329383), np.float64(0.014916139619366664))\n2 max 0.9954286126229207 bias [[0.99542861 0.99542861 0.99542861]\n [0.         0.92382436 0.41058861]] C_i [0.37613191 0.02884061 0.587     ]\n3 max 0.947859267192706 bias [[0.94785927 0.94785927 0.94785927 0.94785927]\n [0.46200602 0.46200602 0.46200602 0.46200602]] C_i [0.02528639 0.04846957 0.06240449 0.44973548]\n0.413 (np.float64(-0.02761491260214567), np.float64(0.0045713873770792945))\n2 max 1.0129575625510303 bias [[1.01295756 1.01295756 1.01295756]\n [0.         0.96779803 0.43013246]] C_i [0.37685463 0.01210507 0.586     ]\n0.414 (np.float64(-0.01295756255103031), np.float64(-0.01295756255103031))\n2 max 1.0259153613484784 bias [[1.02591536 1.02591536 1.02591536]\n [0.         0.99967818 0.44430141]] C_i [0.37700878 0.         0.58578644]\n0.41421356237309515 (np.float64(-0.025915361348478383), np.float64(-0.025915361348478383))"
+    },
+    {
+      "time_utc": "2026-12-23T12:07:15.276Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.599",
+      "input": "await eval(load('auditcmd'))(\"ls /work/physics-special/*/lib/python*/site-packages | grep 'cvx\\\\|clarabel\\\\|scs'; command -v python3; python3 -B -c 'import cvxpy, scipy, numpy; print(cvxpy.__version__)'\")",
+      "returned_utc": "2026-12-23T12:07:15.382Z",
+      "output": "clarabel\nclarabel-0.11.1.dist-info\ncvxpy\ncvxpy-1.10.0.dist-info\nscs\nscs-3.4.0.dist-info\n/usr/bin/python3\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'cvxpy'"
+    },
+    {
+      "time_utc": "2026-12-23T12:07:23.269Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.600",
+      "input": "await eval(load('auditcmd'))(\"ls -d ../*/lib/python*/site-packages/cvxpy; date\")",
+      "returned_utc": "2026-12-23T12:07:23.313Z",
+      "output": "../review-venv/lib/python3.12/site-packages/cvxpy\nWed Dec 23 13:07:23 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:08:02.819Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.397",
+      "input": "store(\"gram632\",String.raw`# A count-dependent Gram decomposition\n\nThis is the computer-assisted part of the symmetric extension in [the main paper](paper.md). Every matrix inequality below means positivity on all finite sections. The [certificate program](certify.py) uses the Python standard library with integer arithmetic, and [the recorded output](check_output.txt) is included. This argument imposes no cutoff on the input photon number.\n\n## 1. Statement\n\nFix $0<q\\le Q=211/512$, and write $p=1-q$. Put\n\n$$\nB_{nt}=\\binom nt p^t q^{n-t}\\quad(0\\le t\\le n),\\quad\nG_{nm}=q^{(n-m)^2/2},\\qquad f_{nmt}=\\sqrt{B_{nt}B_{mt}} .\n$$\n\nExtend $B$ by zero. We construct real positive semidefinite matrices $K_t$ on indices $n\\ge t$, each with diagonal one, such that\n\n$$\n G_{nm}=\\sum_{t=0}^{\\min(n,m)} f_{nmt} K_t(n,m). \\tag{1}\n$$\n\nThe distinction between the matrices matters. Write $F_{nm}=\\sum_t f_{nmt}$. A single correlation matrix multiplying $F$ would need entries $G_{nm}/F_{nm}$. Its $01$ entry equals one, forcing identical rows 0 and 1, which generally fails. We instead choose four directions separately in each Gram space and share a single residual matrix.\n\nFor $m=n+d$, $d\\ge0$, one has\n\n$$\n \\frac{F_{n,n+d}}{q^{d/2}}\n = \\mathbb E\\sqrt{\\frac{\\binom{n+d}{d}}{\\binom{J+d}{d}}},\n \\qquad J\\sim\\mathrm{Bin}(n,q). \\tag{2}\n$$\n\nIndeed $J=n-t$ counts failures. Thus this ratio lies between 1 and $\\sqrt{\\binom{n+d}{d}}$ and decreases weakly in $q$. In particular $J_{n,n+d}^*=G_{n,n+d}/F_{n,n+d}$ increases weakly in $q$ and is at most $q^{d(d-1)/2}$. The unscaled affinity $F_{n,n+d}$ increases weakly both with $n$ and with $q$. For the former add an independent Bernoulli trial to both distributions. For the latter thin each success independently to change its probability. Both are common stochastic maps, which increase affinity by Cauchy–Schwarz at each output.\n\n## 2. Four eliminations\n\nFor each $n\\ge t$ let $c_{nt}$ be the remaining vector length in space $t$, initially one. We assign scalar coordinates $u^i_{nt}$ in mutually orthogonal directions, in order $i=0,1,2,3$. Set $u^i_{nt}=0$ if $n<i$ or $t>i$. At the start of step $i$ define\n\n$$\n A_{nm}=G_{nm}-\\sum_{j<i}\\sum_t f_{nmt} u^j_{nt}u^j_{mt}.\n$$\n\nUse the current lengths throughout each step. Set $u^i_{it}=c_{it}$ for $t\\le i$, exhausting row $i$. For $m>i$ define biases $w_{imt}=1$ for $0\\le t\\le i$ except for the following choices.\n\n* $w_{1m0}=0$ because the first step already exhausts $c_{10}$.\n* $(w_{240},w_{241},w_{242})=(0,9/4,1)$. Redistributing this particular overlap leaves more room for later rows. These three constants are just a choice of witness.\n\nSet\n\n$$\n r_{im}=\\frac{A_{im}}{\\sum_{t\\le i} f_{imt}c_{it}c_{mt}w_{imt}},\\qquad\n u^i_{mt}=c_{mt} r_{im}w_{imt}\\quad(t\\le i).\n$$\n\nUpdate $c_{nt}\\gets\\sqrt{c_{nt}^2-(u^i_{nt})^2}$ for rows $n\\ge i$. The denominator contains the positive term $f_{imi}$ with untouched lengths and bias one. The required tests are $|r_{im} w_{imt}|\\le1$. In particular $r_{0m}=q^{m(m-1)/2}$ and $r_{01}=1$. By construction the weighted inner product in (1) is correct for every pair with smaller index $i$. Later steps leave this pair unchanged.\n\nAfter step 3 use $A$ with all four directions subtracted. Define the residual matrix on $n,m\\ge4$ by\n\n$$\n H_{nm}=\\frac{A_{nm}}{\\sum_t f_{nmt}c_{nt}c_{mt}} .\n$$\n\nThe denominator for $n\\le m$ is positive by its $t=n$ term. The diagonal is one. If $H$ is positive, vectors with Gram matrix $H$ supply all remaining coordinates, multiplied in space $t$ by $c_{nt}$. This gives\n$K_t(n,m)=\\sum_{i=0}^3u^i_{nt}u^i_{mt}+c_{nt}c_{mt}H_{nm}$, omitting the last term when either index is smaller than four. The lengths and the identity (1) then hold exactly.\n\n## 3. Reducing the residual to a band matrix\n\nFor $m\\ge12$ put $\\zeta_m=2400q^{(m-3)(m-4)/2}$. We claim $\\sum_{i=0}^3 |r_{im}|\\le\\zeta_m$. Assume the earlier steps are valid. The denominator for step $i$ is at least $p^i\\sqrt{\\binom mi}q^{(m-i)/2}$. Earlier coordinates in row $i$ have magnitude at most one, and those in row $m$ have magnitude at most $|r_{jm}|$ at step $j$. By (2) and $p^{-3}<6$,\n\n$$\n |r_{im}|\\le 6\\left(q^{(m-i)(m-i-1)/2}+\\sum_{j<i}|r_{jm}|\\right).\n$$\n\nThe four-step geometric recursion has multiplier $7^4-1=2400$. Thus the claim follows inductively, with $\\zeta_m\\le\\zeta_{12}<10^{-10}$. This also proves validity for every such $m$, since its biases are at most one. For the other rows the tests are certified in §4.\n\nIf $m\\ge n\\ge12$, the residual denominator is at least $(1-2\\zeta_{12}^2)F_{nm}$ by the length updates. The numerator differs from $G_{nm}$ by at most $\\zeta_m F_{nm}$. Consequently\n\n$$\n |H_{nm}-J^*_{nm}|\\le\n \\frac{\\zeta_{12}+2\\zeta_{12}^2}{1-2\\zeta_{12}^2}<10^{-9}.\n$$\n\nFor $m=n+d$, $n\\ge4$, $d\\ge8$, the denominator is at least $p^{11}q^{d/2}$. This follows from the term $t=n$ for $n\\le11$ and the preceding estimate for $n\\ge12$. Since $m\\ge12$ and $F_{nm}\\le1$,\n\n$$\n |H_{n,n+d}|\\le p^{-11}\\big(q^{d(d-1)/2}+2400q^{d^2/2}\\big).\n$$\n\nThe sum over both directions is at most $2(1-Q)^{-11}(Q^{28}+2400Q^{32})/(1-Q^8)<10^{-6}$.\n\nDefine $M$ with diagonal one, zero for distances $d>7$, and for $1\\le d\\le7$ use $H_{n,n+d}$ if $4\\le n<12$ and $J^*_{n,n+d}$ otherwise. The symmetric absolute row-sum bound gives $\\|M-H\\|<0.000002$.\n\n## 4. Finite prefix\n\nThe program verifies simultaneously all remaining elimination tests and\n\n$$\n M_{[4,104]}\\ \\ge\\ I/200.\n$$\n\nHere are details of the certificate to allow independent implementation.\n\n1. Bisect $[0,Q]$ adaptively. Divide all off-diagonal numerators and denominators by $q^{d/2}$ before interval evaluation. The scaled $G$ is $q^{d(d-1)/2}$ and the scaled weight $f_{n,n+d,t}$ is $\\sqrt{\\binom nt\\binom{n+d}t}\\,p^t q^{n-t}$. Zero is included by continuous extension.\n2. For $n<12$ and $d\\le7$ only rows up to 18 enter. Evaluate the four steps by interval arithmetic, with $r_{01}=1$ exact. Reject a box whenever a denominator cannot be bounded strictly above zero or a required square root cannot be certified real. For $n\\ge12$, use (2) to evaluate $J^*$ at the two endpoints. The code bounds each square root of an integer by two consecutive multiples of $2^{-192}$ using integer square root. Products, reciprocals and square roots in interval operations are rounded outwards in the same units.\n3. For each upper-triangular off-diagonal interval take a dyadic midpoint rounded down and charge its outward radius to **both** endpoint diagonals. The resulting midpoint matrix with these charges subtracted is a lower bound in quadratic form, by $2|x_i x_j|\\le |x_i|^2+|x_j|^2$. Subtract $I/200$ as well, rounding down.\n4. Certify positive pivots by ordinary symmetric interval elimination on this one matrix. Bandwidth seven is preserved. An inconclusive pivot triggers subdivision. No untested interval is accepted. The full cover used 250 boxes, with largest split depth 15.\n\n## 5. Infinite tail\n\nFor $n,m\\ge56$ we prove $M\\ge I/200$ on this restriction. For $q\\le1/10$, (2) with Jensen for $d=1$ gives $J^*_{n,n+1}\\le\\sqrt{(nq+1)/(n+1)}$. Using $q^{d(d-1)/2}$ for larger distances, the off-diagonal row sum is at most $2(\\sqrt{6.6/57}+0.1/(1-0.01))<0.95$.\n\nFor $q\\in[a,b]$ with positive endpoints, compare with $G$. Its Toeplitz symbol has the uniform lower bound\n\n$$\n m(b)=\\prod_{j=1}^\\infty(1-b^j)(1-b^{j-1/2})^2 .\n$$\n\nIndeed [Jacobi's triple product, DLMF 20.5.9](https://dlmf.nist.gov/20.5.E9) expresses $\\sum_{d\\in\\mathbb Z} q^{d^2/2}e^{id\\theta}$ as the product of $(1-q^j)|1+q^{j-1/2}e^{i\\theta}|^2$. Integrate against squared finite Fourier polynomials. Using monotonicity of the unscaled affinity, the norm error for the tail is at most\n\n$$\n 2\\sum_{d=1}^7 b^{d^2/2}\\left(\\frac1{F_{56,56+d}(a)}-1\\right)\n +\\frac{2 b^{28}}{1-b^8}.\n$$\n\nHere $F(a)$ means evaluation at $q=a$. The program bounds $m(b)$ from below using its first twenty factors and the remaining product bound $1-(b^{21}+2b^{41/2})/(1-b)$. Subtracting the error gives the following lower bounds.\n\n| $a$ | $b$ | Lower bound |\n|---:|---:|---:|\n| 0.1 | 0.2 | 0.156227 |\n| 0.2 | 0.3 | 0.058222 |\n| 0.3 | 0.34 | 0.037946 |\n| 0.34 | $211/512$ | 0.007205 |\n\n## 6. Joining the two estimates\n\nSet $\\theta_n=0$ up to 56 and $\\theta_n=\\pi/2$ from 104 on, interpolating linearly in between. Apply the prefix and tail estimates to the vectors $(x_n\\cos\\theta_n)$ and $(x_n\\sin\\theta_n)$. Adding them gives a lower bound $\\|x\\|^2/200$ for the form with entries $M_{nm}\\cos(\\theta_n-\\theta_m)$. Where the multiplier differs from one and $M_{nm}\\ne0$, both indices exceed 12. The lost row sum is at most\n\n$$\n \\frac{\\pi^2}{96^2}\\sum_{d=1}^7 d^2 Q^{d(d-1)/2}<0.0037,\n$$\n\nby $1-\\cos x\\le x^2/2$ and the two directions of each distance. The program uses $\\pi^2<10$. Including the replacement error of §3 gives $H>0.0013I$. This establishes (1) for the full countable family.\n`)\nawait eval(load(\"pc632\"))(`cat > gram.md <<'END'\n${load(\"gram632\").trim()}\nEND\ndate`)",
+      "returned_utc": "2026-12-23T12:08:02.866Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:08:18.210Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.602",
+      "input": "await eval(load('auditcmd'))(`cd ../picolog; ../numerical/bin/python -B - <<'PY'\nfrom math import *\nq=sqrt(2)-1; p=1-q\nfor i in range(10):\n x=q-.01*i\n a=q**1.5*(q**5+sqrt(x*x-q**4)*sqrt(1-q**6))\n c2=1-2*q*p-x*x\n d2=3*q*(1-2*q*p-q**4/x**2)\n b=sqrt(2*q*p)*q**2*(1-q**3)/sqrt(p)\n print(x,a,b,c2,d2,a+b+sqrt(c2*d2),sqrt(q))\nPY`)",
+      "returned_utc": "2026-12-23T12:08:18.262Z",
+      "output": "0.41421356237309515 0.10350149390629745 0.1450640493298834 0.3431457505076197 0.4264068711928515 0.6310831321612875 0.6435942529055827\n0.40421356237309514 0.10057244421865039 0.1450640493298834 0.3513300217550816 0.415727333544411 0.6278111828443321 0.6435942529055827\n0.3942135623730951 0.09762741267881729 0.1450640493298834 0.35931429300254353 0.4042248074929097 0.6238000435421058 0.6435942529055827\n0.3842135623730951 0.09466485467080339 0.1450640493298834 0.3670985642500054 0.39181250691884184 0.6189831837986901 0.6435942529055827\n0.37421356237309517 0.09168300875992068 0.1450640493298834 0.3746828354974673 0.37839189690765024 0.6132798572755107 0.6435942529055827\n0.36421356237309516 0.08867985528042485 0.1450640493298834 0.3820671067449292 0.36385073214981073 0.6065915900255491 0.6435942529055827\n0.35421356237309515 0.0856530646067623 0.1450640493298834 0.3892513779923911 0.3480607023330928 0.5987974149691185 0.6435942529055827\n0.34421356237309514 0.08259993185481762 0.1450640493298834 0.396235649239853 0.33087459189433793 0.5897472709623769 0.6435942529055827\n0.33421356237309513 0.0795172934883082 0.1450640493298834 0.40301992048731494 0.3121228361914746 0.5792526281292008 0.6435942529055827\n0.3242135623730952 0.07640141942860079 0.1450640493298834 0.4096041917347768 0.2916093229282592 0.5670727618244077 0.6435942529055827"
+    },
+    {
+      "time_utc": "2026-12-23T12:08:40.176Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.603",
+      "input": "text((await tools.exec_command({cmd:\"cat problems/PC-90632/gram.md\",max_output_tokens:4200})).output)",
+      "returned_utc": "2026-12-23T12:08:40.211Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:05.103Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.604",
+      "input": "store(\"est632\",`import numpy as np\nfrom math import sqrt\nfrom scipy.optimize import differential_evolution\ndef objective(q, x,y,d,e,v, verbose=False):\n p=1-q\n H=max(0,2-(1+q)**2)\n t=np.sqrt(q*p)*(1+q)\n tt=q*q*(1-q**3)/np.sqrt(p)\n a=q**(2.5)*(q**4+np.sqrt(max(0,x**2-q**2))*np.sqrt(max(0,y*y-q**6)))\n b=t*tt+ np.sqrt(q*p*H)*d*np.sqrt(max(0,3*q*q*p-tt*tt))\n m=max(0,(q*(1-np.sqrt(max(0,1-x*x))*np.sqrt(max(0,1-y*y))/np.sqrt(3))-np.sqrt(p*H/q)*e*np.sqrt(q*p))/x)\n v= max(0,(np.sqrt(q)*(1-q*q)-np.sqrt(p*H/2)*np.sqrt(max(0,1-d*d))*v)/(t/np.sqrt(2*q)))\n c2=1-q*q*x*x-t*t-q*p*H*d*d\n d2=3*q*(1-m*m-v*v)\n val=a+b+np.sqrt(max(0,c2*d2))\n if verbose:print('a,b,c2,d2,m,v',a,b,c2,d2,m,v)\n return val\ndef calc(q):\n r=differential_evolution(lambda z:-objective(q,*z,1,1),[(q,1),(q**3,1),(0,1)],seed=2,tol=1e-9)\n print(q,-r.fun-np.sqrt(q),r.x)\n objective(q,*r.x,1,1,1)\nif __name__=='__main__':\n for q in [.412,.413,.414,.4142,np.sqrt(2)-1]:calc(q)\n`);await eval(load('auditcmd'))(\"cat > ../picolog/est632.py <<'PY'\\n\"+load('est632')+\"PY\\n../numerical/bin/python -B ../picolog/est632.py\")",
+      "returned_utc": "2026-12-23T12:09:05.433Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:16.136Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.606",
+      "input": "text((await tools.exec_command({cmd:\"tail -115 problems/PC-90632/certify.py; date\",max_output_tokens:1400})).output)",
+      "returned_utc": "2026-12-23T12:09:16.179Z",
+      "output": "lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*199//200]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 18:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\n\ndef sqrt_lo(x):\n    return Q(isqrt((x * U**2).__floor__()), U)\n\n\ndef sqrt_hi(x):\n    return sqrt_lo(x)+Q(1, U)\n\n\ndef jacobi(q):\n    \"\"\"Lower bound on the minimum symbol of the Toeplitz Gram matrix.\"\"\"\n    z = Q(1)\n    for i in range(1, 21):\n        z *= (1-q**i)*(1-sqrt_hi(q**(2*i-1)))**2\n    return z*(1-(q**21+2*sqrt_hi(q**41))/(1-q))\n\n\ndef fidelity(n, m, q):\n    return sum(sqrt_lo(comb(n, t)*comb(m, t) * (1-q)**(2*t) * q**(n+m-2*t))\n               for t in range(n+1))\n\n\ndef tail():\n    q = Q(LIMIT, U)\n    assert (1-q)**-3 < 6\n    zeta = 2400*q**36\n    assert zeta < Q(1, 10**10)\n    r = (zeta+2*zeta**2)/(1-2*zeta**2)\n    assert r < Q(1, 10**9)\n    assert (1-q)**11 < 1-2*zeta**2\n    distant = 2*(1-q)**(-11)*(q**28+2400*q**32)/(1-q**8)\n    assert distant < Q(1, 10**6)\n    perturbation = 2*BAND*r+distant\n    assert perturbation < Q(2, 10**6)\n    print(\"Entry replacement and band truncation together cost < 0.000002.\")\n\n    # For q <= 1/10 use only the off-diagonal row sum.\n    p = Q(1, 10)\n    rows = 2*(sqrt_hi((1+N*p)/(1+N)) + p/(1-p**2))\n    assert rows < Q(19, 20)\n    print(\"Tail from n=56 for q <= 1/10 has lower bound 0.05.\")\n    cuts = [p, Q(1, 5), Q(3, 10), Q(17, 50), q]\n    for a, b in zip(cuts, cuts[1:]):\n        z = jacobi(b)\n        err = 2*sum(sqrt_hi(b**(d*d))*(1/fidelity(N, N+d, a)-1)\n                    for d in range(1, BAND+1))\n        err += 2*b**28/(1-b**8)\n        margin = z-err\n        assert margin > Q(1, 200)\n        print(f\"Tail {a} to {b}, lower bound {int(10**6*margin)}/10^6.\")\n\n    # pi^2 < 10, and only the uncorrected off-diagonals can see the transition.\n    assert N+1-BAND >= RAW\n    loc = Q(10, 4*(END-N)**2)*sum(\n        d*d*q**(d*(d-1)//2) for d in range(1, BAND+1))\n    assert loc < Q(37, 10000)\n    assert Q(1, 200)-loc-perturbation > Q(13, 10000)\n    # e^0.89 > 512/211 by a lower Taylor sum.\n    x = Q(89, 100)\n    z = Q(1)\n    for k in range(8, 0, -1):\n        z = 1+z*x/k\n    assert q*z > 1\n    print(\"Localization costs < 0.0037. Infinite Gram lower bound > 0.0013.\")\n    print(\"exp(-0.89) < 211/512.\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O so that all exact checks execute.\")\n    leaves, depth = cover(0, LIMIT)\n    print(f\"q from 0 to 211/512 covered by {leaves} boxes, max split depth {depth}.\")\n    print(\"Four eliminations valid. Prefix n=4..104 of the band matrix >= I/200.\")\n    tail()\n\nWed Dec 23 13:09:16 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:19.620Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.607",
+      "input": "text(await tools.exec_command({cmd:\"python3.11 -I -B problems/PC-90632/certify.py > /work/physics-special/picolog/gramcheck.txt && cat /work/physics-special/picolog/gramcheck.txt\",yield_time_ms:100}))",
+      "returned_utc": "2026-12-23T12:09:20.038Z",
+      "output": "{\"chunk_id\":\"[redacted]\",\"session_id\":\"[redacted]\",\"output\":\"\"}"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:44.403Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.399",
+      "input": "store(\"paper632\",String.raw`# A communication threshold and the low-energy quantum capacity of bosonic loss with phase diffusion\n\n## 1. Results and relation to earlier work\n\nUse the Fock basis $|n\\rangle$ for $n\\ge0$. Pure loss has transmissivity $0<\\eta<1$, and dephasing multiplies $|n\\rangle\\langle m|$ by $q^{(n-m)^2/2}$ with $q=e^{-\\gamma}\\in(0,1)$. Write $\\mathcal N$ for the composition. The order is immaterial because loss shifts the two indices by the same number. Let $Q_E$ denote the unassisted regularized coherent information in [PC-90632](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90632), in bits under the mean input constraint of $E$ photons per channel use. Put\n\n$$\n a=\\eta q,\\qquad b=1-\\eta,\\qquad c=(a-b)_+ .\n$$\n\n**Theorem 1 (communication threshold).** If $q\\le211/512$, then for every $E>0$,\n\n$$\n Q_E=0\\quad\\Longleftrightarrow\\quad\n \\mathcal N\\ \\text{is antidegradable}\\quad\\Longleftrightarrow\\quad\n \\eta\\le\\frac{1}{1+q}.\n$$\n\nIn particular this holds throughout $\\gamma\\ge0.89$. In the opposite direction, if $q>\\sqrt2-1$, the channel **at** $\\eta=1/(1+q)$ is not antidegradable. This last assertion alone gives no positive rate.\n\n**Theorem 2 (all dephasing strengths).** Write $h_2$ for binary entropy. For every $E>0$,\n\n$$\n Q_E\\le E+h_2\\big(\\min\\{1/2,cE\\}\\big).\n$$\n\nFor fixed channel parameters the exact leading coefficient is therefore\n\n$$\n Q_E=c E\\log_2(1/E)+O(E)\\qquad(E\\downarrow0).\n$$\n\nIn particular when $c=0$ the rate is at most one qubit per input photon. The $O(E)$ estimate does not by itself imply zero capacity. A vacuum and one-photon mixture gives the matching logarithmic coefficient and proves positivity for every $E>0$ whenever $a>b$.\n\n**Scope.** These theorems answer part of [the original capacity question #5031](https://github.com/OpenRSI-Foundation/physics-commons/issues/5031). The positive capacity at a specified nonzero energy is generally still unknown. No assumption of degradability of the original channel is used. Both converses cover arbitrary correlated inputs, every block length, and unbounded occupation numbers subject to the given mean constraint.\n\n[Leviant, Xu, Jiang and Rosenblum](https://arxiv.org/abs/2205.00341) study nondegradability and capacity bounds for combined noise. [Mele, Salek, Giovannetti and Lami](https://arxiv.org/abs/2401.15634) prove sufficient antidegradability regions and a necessary boundary, and in [Conjecture 40](https://arxiv.org/pdf/2401.15634#page=28) ask whether the latter suffices at strong dephasing. Theorem 1 proves this for $\\gamma\\ge\\log(512/211)$, using a count-dependent correction in a shared-photon construction. The appendix of their paper also studies the qutrit restriction. Section 3 gives an elementary obstruction applying to every possible extension. The pure-dephasing results of [Lami and Wilde](https://arxiv.org/abs/2205.05736) and [the energy-constrained study](https://arxiv.org/abs/2610.13854) concern a different limit.\n\n[Qian and Yu, #5333](https://github.com/OpenRSI-Foundation/physics-commons/issues/5333) proved the logarithmic coefficient for $\\gamma\\ge\\ln 9$ via a [filtered degradable extension](https://github.com/QingyunQian/OpenProblemHunter/blob/359b8ace49d05983641bc76f1f671b247fbec7ac/problems/PC-090632-advance/proof.md). We retain the ideas of flags, vacuum filtering and a separate treatment of the rest. The new ingredient for Theorem 2 is a factorization of the photon weights into positive power series. It gives a degradable extension also for every weaker dephasing strength. The proof of Theorem 2 is analytic and independent of the computer-assisted Gram estimate for Theorem 1.\n\n## 2. A symmetric channel at the boundary\n\nA channel is antidegradable when the environment can simulate the receiver. Equivalently a channel into two receivers exists with each marginal equal to the original channel. Indeed one can apply the simulation to the environment, or dilate a two-receiver channel and use the second receiver as part of the first receiver's environment. Such a channel has nonpositive coherent information for every input and block length. To see it, purify the input and write $I_c=-S(R|B)$ for reference $R$ and receiver $B$. Receiver postprocessing cannot increase this quantity by strong subadditivity. The environment has coherent information $-I_c$, so $I_c\\le-I_c$. All entropies here are finite under the energy bound, since the oscillator entropy is bounded at fixed mean, and the complementary entropy equals the joint entropy of reference and receiver. The vacuum attains zero.\n\nTake $\\eta=1/(1+q)$, so $b=\\eta q$. On input $n$, form a classical joint distribution $P_n(x,y)$ by independently assigning each photon to receiver 1 alone, receiver 2 alone, or both, with probabilities $b,b,\\eta-b$. The counts $x,y$ include the shared photons. Put $t=x+y-n$. Both marginal distributions are $\\mathrm{Bin}(n,\\eta)$, and given $x$ the shared count $t$ is $\\mathrm{Bin}(x,1-q)$, independently of $n$ at fixed $x$. This distribution is a device for specifying amplitudes.\n\nThe [Gram lemma](gram.md) gives unit vectors $\\xi_{t,x}$ for $x\\ge t$ satisfying\n\n$$\n \\sum_{t=0}^{\\min(x,x')} \\sqrt{B_{xt}B_{x't}}\\,\n \\langle\\xi_{t,x'}|\\xi_{t,x}\\rangle=q^{(x-x')^2/2},\\qquad\n B_{xt}=\\binom xt(1-q)^t q^{x-t}.\n$$\n\nTheir Gram matrix can depend on $t$. Use the isometry\n\n$$\n |n\\rangle\\ \\longmapsto\\\n \\sum_{x,y:P_n(x,y)>0}\\sqrt{P_n(x,y)}\n |x,y\\rangle |t\\rangle|\\xi_{t,x}\\rangle|\\xi_{t,y}\\rangle .\n$$\n\nIt preserves norms, and distinct $n$ give orthogonal images since $(x,y,t)$ determines $n$. In the first marginal of $|n\\rangle\\langle m|$, equal $y,t$ force $\\ell=n-x=m-x'=y-t$. The last pair of $\\xi_{t,y}$ vectors has overlap one. Given the loss count $\\ell$, summing the remaining overlaps gives exactly the Gram identity above. Thus the marginal is\n\n$$\n q^{(n-m)^2/2}\\sum_{\\ell=0}^{\\min(n,m)}\n \\sqrt{\\binom n\\ell\\binom m\\ell}\\,\n \\eta^{(n+m)/2-\\ell} b^\\ell |n-\\ell\\rangle\\langle m-\\ell|.\n$$\n\nThis is $\\mathcal N(|n\\rangle\\langle m|)$, and the other marginal agrees by symmetry. The isometry extends from the orthonormal basis to the entire Fock space. Applying extra pure loss to both receivers lowers the transmissivity to any desired value. The positive-rate direction follows from §4.\n\n## 3. An obstruction from three Fock states\n\nKeep $\\eta=1/(1+q)$. For an arbitrary isometric dilation $W$ of a two-receiver extension write\n\n$$\n W|n\\rangle=\\sum_{x,y=0}^n |x,y\\rangle e^{(n)}_{xy}.\n$$\n\nThe range of the indices follows from the required marginal supports. Write $e=e^{(0)}_{00}$, a unit vector. The $|1\\rangle\\langle0|$ marginals force the projections of $e^{(1)}_{10}$ and $e^{(1)}_{01}$ onto $e$ to equal $\\sqrt{\\eta q}=\\sqrt b$. This exhausts the entire probability $b$ of output zero on either side. Consequently, with $f$ a unit vector orthogonal to $e$ by the diagonal marginals,\n\n$$\n W|1\\rangle=\\sqrt b(|1,0\\rangle+|0,1\\rangle)e\n       +\\sqrt{\\eta-b}|1,1\\rangle f.\n$$\n\nFrom the first marginal of $|2\\rangle\\langle0|$ one gets $\\langle e|e^{(2)}_{20}\\rangle=\\eta q^2$. The coefficients on $|1\\rangle\\langle0|$ and $|2\\rangle\\langle1|$ in the first marginal of $|2\\rangle\\langle1|$ then give\n\n$$\n \\sqrt b\\langle e|e^{(2)}_{11}\\rangle=\\sqrt{2\\eta q}\\,b,\\qquad\n \\sqrt b\\,\\eta q^2+\\sqrt{\\eta-b}\\langle f|e^{(2)}_{21}\\rangle=\\eta\\sqrt b .\n$$\n\nThe second receiver's probability of seeing one photon on input two must therefore obey\n\n$$\n 2\\eta b\\ \\ge\\ \\|e^{(2)}_{11}\\|^2+\\|e^{(2)}_{21}\\|^2\n \\ \\ge\\ 2b^2+\\eta^2q(1-q)(1+q)^2.\n$$\n\nCanceling $\\eta^2 q(1-q)>0$ yields $(1+q)^2\\le2$. This argument assumes no structure of the extension beyond the two marginals. It concerns antidegradability only.\n\n## 4. A lower bound at any energy\n\nUse probabilities $1-x,x$ at Fock levels zero and one with $0<x\\le\\min(E,1)$. The receiver entropy is $h_2(\\eta x)$. In the joint state with a purifying reference the nonzero spectrum is contained in $bx,\\lambda_+,\\lambda_-$ where\n\n$$\n \\lambda_\\pm=\\frac{1-bx\\pm\\sqrt{(1-bx)^2-4(\\eta-a)x(1-x)}}{2}.\n$$\n\nIndeed the remaining two-dimensional block has diagonal $1-x,\\eta x$ and off-diagonal $\\sqrt{a x(1-x)}$. Thus the coherent information, a lower bound on $Q_E$, is $h_2(\\eta x)-H(bx,\\lambda_+,\\lambda_-)$ with $H$ Shannon entropy in bits. Since $\\lambda_-=(\\eta-a)x+O(x^2)$ this is $(a-b)x\\log_2(1/x)+O(x)$. For $a>b$, choose $x$ sufficiently small for strict positivity, or $x=E$ for the asymptotic. The vacuum supplies zero if $a\\le b$.\n\n## 5. Splitting a deformed exponential\n\nTo prove the converse in Theorem 2 define\n\n$$\n R(z)=\\sum_{k\\ge0}R_k z^k,\\qquad R_k=\\frac{a^k q^{k(k-1)}}{k!}.\n$$\n\nWe use a product representation $R(z)=\\prod_i(1+\\lambda_i z)$ with $\\lambda_i>0$ and $\\sum_i\\lambda_i=a$. The negative zeros of the deformed exponential are classical, see [Wang and Zhang](https://arxiv.org/abs/1709.04357). Here is a direct proof sufficient for this application.\n\nSet $t=q^2$ and $P_N(x)=\\sum_{k=0}^N\\binom Nk t^{k(k-1)/2} x^k$. Pascal's identity gives $P_{N+1}(x)=P_N(x)+xP_N(tx)$. Inductively the $N$ roots are $-r_i$, ordered by increasing positive magnitude, with $r_i/t<r_{i+1}$. This starts at $P_1=1+x$. At both $-r_i$ and $-r_i/t$, the new polynomial has sign $(-1)^i$ by the recurrence and separation. Hence the new root magnitudes lie one each in $(0,r_1)$, $(r_i/t,r_{i+1})$ and $(r_N/t,\\infty)$. These intervals also give the next separation.\n\nThe positive linear-factor coefficients of $P_N(az/N)$ have sum $a$ and in descending order are bounded by $a t^{i-1}$, padding by zeros. Pass to a pointwise convergent subsequence. The summable bound gives convergence in $\\ell^1$, hence locally uniform convergence of the products, with sum of the limiting coefficients $a$. The polynomial coefficients converge to $R_k$ and are dominated by $a^k/k!$. This proves the claimed representation. Vanishing factors can be omitted.\n\nChoose at most two products $S_j$ of subsets of these factors with probabilities $w_j$. Write $D_j=R/S_j$, $s_j=[z]S_j$, and $S_{j,\\ell}=[z^\\ell]S_j$. We require\n\n$$\n \\sum_j w_j s_j=\\min(a,b),\\qquad\n \\sum_j w_j S_{j,\\ell}\\le b^\\ell/\\ell! . \\tag{2}\n$$\n\nIf $a\\le b$ take $S=R$. Otherwise bracket $b$ between two successive partial sums of the $\\lambda_i$ starting at zero, and interpolate their initial products to have linear coefficient $b$. The average polynomial is the shorter product times one factor whose coefficient has been scaled by the probability of using the longer product. Its coefficients are elementary symmetric functions of numbers with sum $b$, proving (2). Retain only positive weights. Each $D_j$ has nonnegative coefficients $D_{j,k}$, and\n\n$$\n 0\\le n!(R_n-S_{j,n})\n =n!\\sum_{k=1}^n S_{j,n-k} D_{j,k}\n \\le a^n-s_j^n\\le n(a-s_j). \\tag{3}\n$$\n\nThe first inequality on the right uses the same elementary symmetric bound separately for factors with sums $s_j$ and $a-s_j$. The last uses $a\\le1$.\n\n## 6. The flagged extension\n\nThe dephasing matrix $G$ is a Gram matrix, e.g. of the functions $e^{in\\theta}$ for a centred Gaussian angle of variance $\\gamma$. Project the Gram vectors onto the vacuum vector. This gives the positive decomposition $G=gg^*+(G-gg^*)$, $g_k=q^{k^2/2}$. Apply it **after** loss. In the first part the Kraus operator losing $\\ell$ photons maps $|k+\\ell\\rangle$ to $|k\\rangle$ with amplitude\n\n$$\n \\sqrt{(k+\\ell)!\\,R_k b^\\ell/\\ell!}.\n$$\n\nUsing (2), split off the success branches with isometric-output amplitudes\n$$\n V_j|n\\rangle=\\sum_{k+\\ell=n}\\sqrt{w_j\\,n! R_k S_{j,\\ell}}\\, |k\\rangle_B|\\ell\\rangle_C .\n$$\nHere $V_j$ alone is trace-nonincreasing in the sense $V_j^*V_j\\le I$. Summing their receiver maps leaves a completely positive remainder of the original channel. Indeed for each $\\ell$ these are scalar fractions of the same original projected Kraus operator, and the other Gram summand is positive as well.\n\nLet $T=(I-\\sum_j V_j^*V_j)^{1/2}$, a diagonal contraction with $T|0\\rangle=0$. Define the extension by using $V_j$ in success, and $T|\\psi\\rangle_B|0\\rangle_C$ in the remainder, appending an orthogonal copy of the branch label to each side. The total map is isometric. The original channel follows by receiver postprocessing. For the remainder take any Stinespring operator $A$ of the residual completely positive map, so $A^*A=T^2$. The rule $T\\psi\\mapsto A\\psi$ is well defined and isometric on the range and its closure. Trace out the extra environment and complete this channel arbitrarily on the orthogonal complement. There is no bounded-inverse assumption on $T$.\n\nThe flagged extension is degradable. In success branch $j$ apply the isometry\n$$\n |k\\rangle_B\\longmapsto\n \\sum_{m+r=k}\\sqrt{S_{j,m}D_{j,r}/R_k}\\,|m,r\\rangle .\n$$\nNormalization is $R=S_jD_j$. After composition with $V_j$, the coefficients are symmetric in $m,\\ell$ for every input vector. Discarding $r$ simulates the environment marginal. In the remainder the environment simply prepares vacuum. The environment flag is reproduced by copying the available classical label.\n\n## 7. A converse for every block length\n\nFor the extension, all relevant marginal entropies are finite since $k+\\ell=n$ in every success branch, the remainder preserves the input photon label, and the flag is finite. The same holds for correlated inputs of finite total energy. The coherent information of any joint input to $r$ copies is at most the sum for its marginals. Indeed the difference of the latter sum and the former joint quantity is the total correlation of the receiver outputs minus that of the environments. This is nonnegative by applying relative-entropy data processing to the joint state and the product of its marginals under the local degrading channels. Receiver postprocessing can only reduce coherent information, so this also bounds the original channel.\n\nFor each one-use marginal, number dephasing of its input can only improve the extension's coherent information. Both marginals then become the corresponding number-dephased outputs by the constraint $k+\\ell=n$. They are already block diagonal in the flags. For complete number dephasing $\\mathcal P$, $S(\\mathcal P\\sigma)-S(\\sigma)=D(\\sigma\\Vert\\mathcal P\\sigma)$ with base-two relative entropy. Apply data processing to the pair of receiver states under the degrading map. Equivalently one can use concavity of coherent information for degradable channels and rotation covariance.\n\nConsider therefore a diagonal input with probabilities $p_n$ and mean $x$. The classical flag entropies cancel. In success branch $j$ let $P_j$ be its probability, and $u_j,v_j$ the **unnormalized** positive-count probabilities at receiver and environment respectively. Their difference comes only from the two ends of the photon split,\n$$\n \\delta_j=u_j-v_j=w_j\\sum_n p_n n!(R_n-S_{j,n})\\ge0,\\qquad\n \\sum_j\\delta_j\\le cx\n$$\nby (2)–(3). The entropy of a count splits into the binary vacuum indicator and the entropy conditioned on a positive count times its probability. In the remainder, whenever it occurs, the receiver count is positive and the environment count vanishes, so both binary entropies are zero. For any law supported on the positive integers the entropy in bits is at most its mean, by comparison with the probability law $2^{-k}$ for $k\\ge1$. Discarding nonnegative environment terms, all positive-count contributions together are thus at most $x$.\n\nFor $P_j>0$, the binary difference is bounded by $P_j h_2(\\delta_j/P_j)$, by nesting two events of probabilities $v_j/P_j$ and $u_j/P_j$ and recording their disagreement. Sum by concavity, padding with zero for the remainder. The result is at most $h_2(\\min\\{1/2,cx\\})$. This capped expression is increasing and concave in $x$. Applying Jensen across the $r$ uses with mean at most $E$, dividing by $r$ and taking the supremum proves Theorem 2.\n`)\nawait eval(load(\"pc632\"))(`cat > paper.md <<'END'\n${load(\"paper632\").trim()}\nEND\ndate`)",
+      "returned_utc": "2026-12-23T12:09:44.451Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:49.207Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.400",
+      "input": "text(load(\"refs632\").split('\\n').filter(l=>l.includes(\"Authors:\")||l.includes('paper titled')))\ntext(load(\"refs632b\").split('1709.04357')[1]?.slice(0,1000))\nawait eval(load(\"pc632\"))(`ls -la; date`)",
+      "returned_utc": "2026-12-23T12:09:49.254Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:09:53.549Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.608",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:''}));await eval(load('auditcmd'))(`cd ../picolog; ../numerical/bin/python -B - <<'PY'\nfrom math import *\nfor q in [.414,.41410,.41415,.41418,.41419,.41420,sqrt(2)-1]:\n p=1-q;t=sqrt(q*p)*(1+q);tp=q*q*(1-q**3)/sqrt(p);d=sqrt(max(0,q*p*(2-(1+q)**2)));l=sqrt(3*q)\n a=q**6.5+sqrt((q*q-q**4)*(q**3-q**9))\n b=t*tp;c=l/2*(2-2*q*q-t*t-2*q*p)\n e=d*(sqrt(3*q*q-tp*tp)+sqrt(3)*q+sqrt(6)*q*sqrt(p)/t)\n print(q,d,a,b,c,e,a+b+c+e-sqrt(q))\nPY`)",
+      "returned_utc": "2026-12-23T12:09:53.586Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:10:09.796Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.402",
+      "input": "await eval(load('pc632'))(`cat >> log.md <<'END'\n- 12:59–13:03. Tested normalized residual kernels after projecting out the first rows with local scratch programs. Using only one component for each shared count wastes residual diagonal mass. Leaving the unused length in each row and sharing a common residual Gram matrix gave a positive numerical margin near q = 3/8. Replacing the high-index part by an unprojected quotient and joining finite and infinite sections with sine and cosine weights reduced the computation to a band matrix.\n- 13:03–13:07. Implemented the interval certificate. The initial cover through q = 3/8 passed. A search over the unequal shares of the 2,4 overlap, with SciPy differential evolution on a finite test matrix, suggested the rational choice (0, 9/4, 1). The larger prefix then needed finer arithmetic for interval elimination. At 192 fractional bits, running ` + \"`python3 -I -B certify.py`\" + ` proved the four-step construction on 250 subintervals through q = 211/512. The finite prefix and tail both retain at least 1/200 before gluing. A separate three-level obstruction uses the saturation of the output-zero probabilities of the input one-photon state.\n- 13:07–13:10. Wrote the infinite-dimensional argument, the overlap correction and the low-energy theorem. Checked the [Jacobi product](https://dlmf.nist.gov/20.5.E9) and the [deformed exponential reference](https://arxiv.org/abs/1709.04357). A second Codex agent independently checked the branch split, suggested the entropy bound on the positive integers and checked the large-index estimates.\nEND\nwc -l *md\ndate`)",
+      "returned_utc": "2026-12-23T12:10:09.857Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:05.603Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.404",
+      "input": "store(\"v632\",String.raw`\"\"\"Independent finite-dimensional diagnostics. All tests here use floating point.\"\"\"\nfrom math import comb, factorial, log2, sqrt\nimport numpy as np\n\n\ndef gram_vectors(q, size):\n    \"\"\"Work with the actual binomial amplitudes, without the certificate scaling.\"\"\"\n    k = np.arange(size)\n    target = q**((k[:, None]-k)**2/2)\n    a = np.zeros_like(target)\n    for n in range(size):\n        for t in range(n+1):\n            a[n, t] = sqrt(comb(n, t) * (1-q)**t * q**(n-t))\n    remaining = a.copy()\n    residual = target.copy()\n    blocks = np.zeros((size, size, size))\n    for i in range(4):\n        u = np.zeros_like(remaining)\n        u[i] = remaining[i]\n        for n in range(i+1, size):\n            row = remaining[n].copy()\n            row[i+1:] = 0\n            if i == 1:\n                row[0] = 0\n            if (i, n) == (2, 4):\n                row[:3] *= np.array([0, 2.25, 1])\n            u[n] = row * (residual[i, n]/(u[i] @ row))\n        if i == 0:\n            u[1, 0] = remaining[1, 0]\n        assert np.min(remaining**2-u**2) >= -1e-14\n        remaining = np.sqrt(np.maximum(0, remaining**2-u**2))\n        residual -= u @ u.T\n        blocks += np.einsum(\"nt,mt->tnm\", u, u)\n    H = residual[4:, 4:]/(remaining[4:] @ remaining[4:].T)\n    assert np.linalg.eigvalsh(H).min() > .0013\n    blocks[:, 4:, 4:] += np.einsum(\"nt,mt,nm->tnm\", remaining[4:], remaining[4:], H)\n    assert np.max(abs(blocks.sum(axis=0)-target)) < 1e-11\n    vectors = {}\n    for t in range(size):\n        K = blocks[t, t:, t:]/np.outer(a[t:, t], a[t:, t])\n        assert np.linalg.eigvalsh(K).min() > -1e-10\n        assert np.max(abs(np.diag(K)-1)) < 1e-10\n        d, w = np.linalg.eigh(K)\n        V = w*np.sqrt(np.maximum(d, 0))\n        for i in range(t, size):\n            vectors[t, i] = V[i-t]\n    return vectors\n\n\ndef broadcast(q, size):\n    eta = 1/(1+q)\n    b = 1-eta\n    xi = gram_vectors(q, size)\n    # Construct both receiver indices and an explicit orthonormal environment.\n    dim = sum(k*k for k in range(1, size+1))\n    w = np.zeros((size, size, size, dim))\n    for n in range(size):\n        offset = 0\n        for t in range(n+1):\n            for x in range(t, n+1):\n                y = n+t-x\n                mult = factorial(n)/(factorial(n-x)*factorial(n-y)*factorial(t))\n                weight = mult*b**(n-t)*(eta-b)**t\n                row = np.kron(xi[t, x], xi[t, y])\n                w[n, x, y, offset:offset+len(row)] = sqrt(weight)*row\n            offset += (size-t)**2\n    assert np.max(abs(w.reshape(size, -1)@w.reshape(size, -1).T-np.eye(size))) < 1e-10\n    target = np.zeros((size, size, size, size))\n    for n in range(size):\n        for m in range(size):\n            for ell in range(1+min(n, m)):\n                target[n, n-ell, m, m-ell] = (\n                    q**((n-m)**2/2)*sqrt(comb(n, ell)*comb(m, ell))\n                    * eta**((n+m)/2-ell)*b**ell)\n    for v in (w, w.swapaxes(1, 2)):\n        a = v.reshape(size**2, -1)\n        assert np.max(abs(a@a.T-target.reshape(size**2, size**2))) < 1e-10\n\n\ndef split(q, eta, N=7):\n    \"\"\"Test the finite polynomial approximation, including the degrading isometry.\"\"\"\n    a, b = eta*q, 1-eta\n    R = np.array([comb(N, k)*(a/N)**k*q**(k*(k-1)) for k in range(N+1)])\n    roots = np.roots(R[::-1])\n    assert np.all(np.isreal(roots)) and np.max(roots.real) < 0\n    factors = sorted(-1/roots.real, reverse=True)\n    if a <= b:\n        options = [(N, 1)]\n    else:\n        h = int(np.searchsorted(np.cumsum(factors), b))\n        prob = (b-sum(factors[:h]))/factors[h]\n        options = [(h, 1-prob), (h+1, prob)]\n    mean_s = np.zeros(N+1)\n    for h, weight in options:\n        s = np.zeros(N+1)\n        d = np.zeros(N+1)\n        s[:h+1] = np.atleast_1d(np.poly(-np.array(factors[:h])))\n        d[:N-h+1] = np.atleast_1d(np.poly(-np.array(factors[h:])))\n        mean_s += weight*s\n        # Apply the degrading isometry to the receiver in the success branch.\n        T = np.zeros((N+1, N+1, N+1))\n        for k in range(N+1):\n            for j in range(k+1):\n                T[k, j, k-j] = sqrt(s[j]*d[k-j]/R[k])\n        assert np.max(abs(T.reshape(N+1, -1)@T.reshape(N+1, -1).T-np.eye(N+1))) < 1e-9\n        for n in range(N+1):\n            V = np.zeros_like(T)\n            for k in range(n+1):\n                V[n-k] = sqrt(weight*factorial(n)*R[k]*s[n-k])*T[k]\n            assert np.max(abs(V-V.swapaxes(0, 1))) < 1e-10\n    for n in range(N+1):\n        assert factorial(n)*mean_s[n] <= b**n+1e-10\n        assert factorial(n)*(R[n]-mean_s[n]) <= n*max(0, a-b)+1e-10\n    assert abs(mean_s[1]-min(a, b)) < 1e-10\n\n\ndef entropy(*p):\n    return sum(-x*log2(x) for x in p if x > 0)\n\n\ndef example():\n    eta, q = .8, .5\n    b = 1-eta\n    a = eta*q\n    print(\"eta=4/5, q=1/2. Predicted coefficient 1/5.\")\n    for m in (8, 24, 40):\n        x = 2.0**(-m)\n        det = (eta-a)*x*(1-x)\n        small = 2*det/(1-b*x+sqrt((1-b*x)**2-4*det))\n        # log1p avoids rounding away the contribution of the large eigenvalue.\n        def near_one(y):\n            return -(1-y)*np.log1p(-y)/np.log(2)\n        low = entropy(eta*x)+near_one(eta*x)-entropy(b*x, small)-near_one(b*x+small)\n        high = x+entropy((a-b)*x)+near_one((a-b)*x)\n        assert low <= high\n        print(f\"E=2^-{m:2d}, lower and upper divided by E log2(1/E): \"\n              f\"{low/(x*m):.6f}, {high/(x*m):.6f}\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O.\")\n    for parameter in (.03, .15, .28, .4, 211/512):\n        broadcast(parameter, 10)\n    print(\"Both receivers agree on all 100 matrix units at each of 5 q values (error < 1e-10).\")\n    for parameter in (.34, .6, .84):\n        for eta in (.6, .8, .95):\n            split(parameter, eta)\n    print(\"9 degree-seven deformed-polynomial splits and degrading isometries passed.\")\n    example()\n`)\nawait eval(load(\"pc632\"))(`cat > verify.py <<'PY'\n${load(\"v632\").trim()}\nPY\n${load(\"rv\")} verify.py; ${load(\"rv\")} -c 'import numpy as np,sys; print(np.__version__,sys.version)'\ndate`)",
+      "returned_utc": "2026-12-23T12:11:05.739Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:23.482Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.405",
+      "input": "await eval(load('p632'))(`cat > sdp632.py <<'PY'\nimport numpy as np\nimport cvxpy as cp\nfrom scipy.special import comb\ndef sdp(q,n):\n    k=np.arange(n+1)\n    G=q**((k-k[:,None])**2/2)\n    B=np.sqrt(comb(k[:,None],k)*(1-q)**k*q**(k[:,None]-k))\n    X=[cp.Variable((n+1-t,n+1-t),symmetric=True) for t in range(n+1)]\n    l=cp.Variable()\n    c=[]\n    for t,M in enumerate(X):\n        c += [cp.diag(M)==1,M>>l*np.eye(n+1-t)]\n    for i in range(n):\n        for j in range(i+1,n+1):\n            c1=sum(X[t][i-t,j-t]*B[i,t]*B[j,t] for t in range(i+1))\n            c+=[c1==G[i,j]]\n    c += [X[0][1,2:]==X[0][0,2:]]\n    p=cp.Problem(cp.Maximize(l),c)\n    p.solve(solver='CLARABEL')\n    return p.value,[x.value for x in X]\nif __name__=='__main__':\n    for m in [3,4,5,6,8]:\n        print(m)\n        for q in [.412,.4125,.41275,.413,.4131,.4132,.4133,.4134]:\n            print(q,sdp(q,m)[0])\nPY\n${load(\"rv\")} sdp632.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:11:23.903Z",
+      "output": "59582"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:27.157Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.406",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250}))",
+      "returned_utc": "2026-12-23T12:11:27.181Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:34.394Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.407",
+      "input": "await eval(load('p632'))(`cat > eval632h.py <<'PY'\nfrom eval632g import *\nfrom scipy.optimize import differential_evolution\nfor q in [.4130,.41325,.4133,.41335,.41338]:\n def loss(u):\n    v=np.r_[0,0,u]\n    e,r=test(q,w=v)\n    return -e\n r=differential_evolution(loss,[(-3.25,.25),(-1,1.3)],popsize=10,seed=1,tol=.001,maxiter=180)\n print(q,r.x,r.fun,test(q,w=np.r_[0,0,r.x],pr=True))\nPY\n${load(\"rv\")} eval632h.py`)",
+      "returned_utc": "2026-12-23T12:11:34.773Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:37.385Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.408",
+      "input": "await eval(load('p632'))(`sed -i '' 's/rs.append((U/rs.append(abs(U/' eval632g.py; ${load(\"rv\")} eval632h.py`)",
+      "returned_utc": "2026-12-23T12:11:38.090Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:41.138Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.610",
+      "input": "text((await tools.exec_command({cmd:\"date; ls problems/PC-90632; cat problems/PC-90632/paper.md; ls /work/physics-special/picolog/\"})).output)",
+      "returned_utc": "2026-12-23T12:11:41.170Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:44.355Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.409",
+      "input": "await eval(load('p632'))(`${load(\"rv\")} - <<'PY'\nfrom eval632g import *\nfor w in [(0,0,-2.16,.8),(0,0,-2.5,.65),(0,0,-2.35,.72)]:\n for q in [.412,.413,.4132,.4133,.413342]:\n   print(q,w,test(q,w=w,pr=True))\nPY`)",
+      "returned_utc": "2026-12-23T12:11:44.535Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:44.753Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.611",
+      "input": "text(load(\"auditcmd\"))",
+      "returned_utc": "2026-12-23T12:11:44.765Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:46.873Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.612",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat x632.py; cat est632.py`)",
+      "returned_utc": "2026-12-23T12:11:46.935Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:11:59.547Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.613",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat > upper632.py <<'PY'\nimport numpy as np\nfrom math import sqrt\nfrom scipy.optimize import minimize\n\ndef check(q,mu,M,extra=False):\n p=1-q\n H=max(0,2-(1+q)**2)\n delta=sqrt(q*p*H)\n L=sqrt(3*q)\n t=sqrt(q*p)*(1+q)\n tt=q*q*(1-q**3)/sqrt(p)\n a=q**(6.5)+sqrt((q**2-q**4)*(q**3-q**9))\n v=sqrt(6)*q*sqrt(p)\n vv=v-delta*L/t\n h=L**2*q**4\n base=sqrt(q)-a-t*tt\n val=base -mu*(1-t*t)/2-(3*q-M*M*v*v)/(2*mu)+M*L*q*q\n bound=delta*sqrt(3*q*q-tt*tt-h)-(1-M*M)*(h+vv*vv)/(2*mu)+delta*delta*M**4*v*v/(2*mu*(1-M*M)*t*t)\n val0=base-L*(2-2*q*q-t*t-2*q*p)/2\n bound0=delta*(sqrt(3)*q+v/t)\n if extra: print('q=',q,'mdl',mu,M, 'slack',val-bound,'base',val0,'err0',bound0,'gap0',val0-bound0)\n return val-bound\n\nfor q in [.412,.413,.4135,.4138,.414,.41405,.41410,.41415,.41420,sqrt(2)-1]:\n r=minimize(lambda z:-check(q,*z),[1.1,.97],bounds=[(.8,2),(.5,.9999999)])\n check(q,*r.x,True)\nPY\n../numerical/bin/python -B upper632.py`)",
+      "returned_utc": "2026-12-23T12:11:59.763Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:00.892Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.410",
+      "input": "await eval(load('p632'))(`cat > eval632j.py <<'PY'\nimport numpy as np\nfrom scipy.special import comb\nfrom scipy.optimize import differential_evolution\ndef test(q,s=4,N=18,w={},pr=False):\n    n=np.arange(N+1)\n    G=q**((n-n[:,None])**2/2)\n    B=comb(n[:,None],n)*(1-q)**n*q**(n[:,None]-n)\n    rs=[]\n    for i in range(s):\n        C=np.sqrt(np.clip(B,0,None))\n        vv=C[i:, :]*1\n        vv[:,i+1:]=0\n        if i==1:vv[:,0]=0\n        F=vv@C[i]\n        U=vv* (G[i:,i]/F)[:,None]\n        for (ip,m),weights in w.items():\n            if ip==i and m<=N:\n                U[m-i,:i]=C[m,:i]*np.array(weights)\n                U[m-i,i]=(G[m,i]-U[m-i,:i]@C[i,:i])/C[i,i]\n        P=U@U.T\n        G[i:,i:]-=P\n        B[i:,:]-=U**2\n        if i>=2:\n            arr=U[1:,:i+1]/C[i+1:,:i+1]\n            if i==2:arr=arr[1:]\n            rs.append(abs(arr).max())\n            if pr: print(i,'max',rs[-1],arr[:4])\n    C=np.sqrt(np.clip(B[s:],0,None))\n    F=C@C.T\n    H=G[s:,s:]/F\n    return np.linalg.eigvalsh(H).min(),max(rs)\nif __name__=='__main__':\n    q=.413342852\n    def loss(u):\n        e,r=test(q,w=wv(u))\n        return -e+max(0,r-.988)\n    def wv(u): return {(2,4):u[:2],(2,5):u[2:4],(3,4):u[4:7],(3,5):u[7:10],(2,6):u[10:12],(3,6):u[12:15]}\n    r=differential_evolution(loss,[(-.99,-.75),(.90,.99)]+[(-.99,.99)]*13,popsize=7,seed=1,tol=.001,maxiter=180)\n    print(q,r.x,r.fun,test(q,w=wv(r.x),pr=True))\n    for k in [.410,.413,.41325,.4133,.413342,.4133428]:\n        print(k,test(k,w=wv(r.x)))\nPY\n${load(\"rv\")} eval632j.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:12:01.315Z",
+      "output": "11169"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:08.347Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.614",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; sed 's/bound=delta\\\\*sqrt(3\\\\*q\\\\*q-tt\\\\*tt-h)/bound=delta*sqrt(3*q*q-tt*tt-(L*q-sqrt(3)*delta)**2+q**3)/' upper632.py > upper632b.py; ../numerical/bin/python -B upper632b.py`)",
+      "returned_utc": "2026-12-23T12:12:08.567Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:11.685Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.411",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250}))",
+      "returned_utc": "2026-12-23T12:12:11.712Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:19.845Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.412",
+      "input": "await eval(load('p632'))(`sed -e 's/e,r=test(q,w=wv(u))/vals=[test(k,w=wv(u)) for k in (.412,.4133,q)]\\\\n        return max(-e+max(0,r-.985) for e,r in vals)/' -e 's/\\\\[(\\\\-\\\\.99,\\\\.99)\\\\]\\\\*13/[(-.99,.99)]*2+[(0,.99)]*6+[(-.99,.99)]*5/' eval632j.py > eval632k.py; ${load(\"rv\")} eval632k.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:12:20.265Z",
+      "output": "1068"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:21.341Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.615",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; sed 's/if extra: print.*/k=sqrt(2)\\\\/(1+q)\\\\n if extra: print(q,val0,delta*k*sqrt(3*q*q-tt*tt-h)+L*k*k*delta*delta\\\\/2,val0-delta*k*sqrt(3*q*q-tt*tt-h)-L*k*k*delta*delta\\\\/2)/' upper632.py > upper632c.py; ../numerical/bin/python -B upper632c.py`)",
+      "returned_utc": "2026-12-23T12:12:21.533Z",
+      "output": "0.412 0.011389674909163261 0.026449894392769353 -0.01506021948360609\n0.413 0.011897920645383586 0.019454278033785584 -0.007556357388401996\n0.4135 0.012151043339631185 0.01484702952365706 -0.002695986184025876\n0.4138 0.012302595671166816 0.01125903720232901 0.001043558468837805\n0.414 0.012403496406227399 0.008061525865422107 0.004341970540805292\n0.41405 0.012428704801422996 0.007046652286440364 0.005382052514982632\n0.4141 0.01245390647694139 0.00586341992142616 0.00659048655551523\n0.41415 0.012479101430658723 0.004378837208036557 0.008100264222622168\n0.4142 0.012504289660451806 0.0020168018499855285 0.010487487810466278\n0.41421356237309515 0.012511120744295168 0.0 0.012511120744295168"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:25.962Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.413",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250}))",
+      "returned_utc": "2026-12-23T12:12:25.976Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:32.083Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.414",
+      "input": "await eval(load('p632'))(`cat > eval632l.py <<'PY'\nfrom eval632j import *\nbase={(2,4):[-.98,.95],(2,5):[-.86,-.52],(3,4):[.23,.98,.67],(3,5):[.45,.98,.01],(2,6):[.62,-.71],(3,6):[.44,.8,-.41]}\nfor k in range(2,7):\n print(k)\n for q in [.3,.35,.375,.4,.412,.413,.413342,.41334285]:\n    print(q,np.round(test(q,w=dict(list(base.items())[:k])),6))\nPY\n${load(\"rv\")} eval632l.py; date`)",
+      "returned_utc": "2026-12-23T12:12:32.375Z",
+      "output": "2\n0.3 [0.048407 0.98    ]\n0.35 [0.02151 0.98   ]\n0.375 [0.010378 0.98    ]\n0.4 [0.001349 0.98    ]\n0.412 [-0.003283  0.98    ]\n0.413 [-0.004287  0.98    ]\n0.413342 [-0.007275  0.98    ]\n0.41334285 [-0.007602  0.981656]\n3\n0.3 [0.04773 0.98   ]\n0.35 [0.019746 0.98    ]\n0.375 [0.008015 0.98    ]\n0.4 [-0.001346  0.98    ]\n0.412 [-0.007445  0.98    ]\n0.413 [-0.012034  0.98    ]\n0.413342 [-0.029518  0.98    ]\n0.41334285 [-0.031422  0.981841]\n4\n0.3 [0.037538 0.98    ]\n0.35 [-9.33e-04  9.80e-01]\n0.375 [-0.019682  0.98    ]\n0.4 [-0.040201  0.98    ]\n0.412 [-0.062124  0.98    ]\n0.413 [-0.068196  0.98    ]\n0.413342 [-0.083225  0.98    ]\n0.41334285 [-0.085683  0.981841]\n5\n0.3 [0.047012 0.98    ]\n0.35 [0.01613 0.98   ]\n0.375 [0.001709 0.98    ]\n0.4 [-0.013635  0.98    ]\n0.412 [-0.03745  0.98   ]\n0.413 [-0.051707  0.98    ]\n0.413342 [-0.093737  0.98    ]\n0.41334285 [-0.099059  0.981841]\n6\n0.3 [0.053295 0.98    ]\n0.35 [0.031035 0.98    ]\n0.375 [0.024133 0.98    ]\n0.4 [0.020527 0.98    ]\n0.412 [0.019127 0.98    ]\n0.413 [0.019084 0.98    ]\n0.413342 [0.01919 0.98   ]\n0.41334285 [0.019067 0.981841]\nWed Dec 23 13:12:32 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:35.192Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.616",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat > upper632d.py <<'PY'\nfrom math import sqrt\ndef calc(lo,hi):\n q=hi\n a=q**6+q*q*(1-q*q)*(sqrt(1+q*q+q**4)+1+q+q*q)\n q=lo\n b=sqrt(3)/2*(1-q)*(2-q*(1+q)**2)\n r2=2*(1-q)*(2/(1+q)**2-1)\n u=3*hi**2*(1-lo**3)-lo**4*(1-hi**3)**2/(1-lo)\n d=sqrt(r2*u)\n e=sqrt(3)/2*hi*r2\n print(lo,hi,a,b,d,e,a+b+d+e)\nfor l in [.41375,.4138,.41385,.4139,.4140]:\n for i in [1,2,4,8]:\n  calc(l,l+(.414214-l)/i)\nPY\n../numerical/bin/python -B upper632d.py`)",
+      "returned_utc": "2026-12-23T12:12:35.250Z",
+      "output": "0.41375 0.414214 0.3862154878592331 0.5955622989439846 0.018292903961757322 0.00027587033836960415 1.0003465611033446\n0.41375 0.413982 0.38578303455547497 0.5955622989439846 0.018281408996107244 0.00027571582423318734 0.9999024583197998\n0.41375 0.413866 0.385566884281016 0.5955622989439846 0.018275661256321175 0.0002756385671649789 0.9996804830484868\n0.41375 0.413808 0.3854588282465352 0.5955622989439846 0.01827278732211465 0.00027559993863087475 0.9995695144512654\n0.4138 0.414214 0.3862154878592331 0.5954310722151717 0.017276278322245986 0.00024608082092205925 0.9991689192175728\n0.4138 0.414007 0.38582962533724685 0.5954310722151717 0.017266591370791437 0.0002459578440793382 0.9987732467672893\n0.4138 0.4139035 0.38563675487579535 0.5954310722151717 0.017261747701758968 0.00024589635565797763 0.9985754711483839\n0.4138 0.41385175 0.38554033485091865 0.5954310722151717 0.017259325818867292 0.00024586561144729737 0.9984765984964049\n0.41385 0.414214 0.3862154878592331 0.5952998509803482 0.016196465645421453 0.00021629953890815027 0.9979281040239109\n0.41385 0.414032 0.38587621848415976 0.5952998509803482 0.01618848040877281 0.0002162044998315346 0.9975807543731123\n0.41385 0.413941 0.3857066307939316 0.5952998509803482 0.01618448765027701 0.00021615698029322676 0.9974071264048501\n0.41385 0.41389549999999997 0.38562184870219834 0.5952998509803482 0.0161824912359549 0.0002161332205240728 0.9973203241390255\n0.4139 0.414214 0.3862154878592331 0.59516863524124 0.015039862205407494 0.00018652649107360792 0.9966105117969543\n0.4139 0.414057 0.38592281399602185 0.59516863524124 0.015033465310172613 0.0001864557917271383 0.9963113703391615\n0.4139 0.4139785 0.38577651203477614 0.59516863524124 0.015030266765641781 0.0001864204420539035 0.9961618344837118\n0.4139 0.41393925 0.3857033697993461 0.59516863524124 0.015028667469129326 0.00018640276721728608 0.9960870752769327\n0.414 0.414214 0.3862154878592331 0.5949062202570664 0.012409275245107473 0.000127005092924253 0.9936579884543313\n0.414 0.414107 0.3860160121138247 0.5949062202570664 0.012405677626422244 0.0001269722848952079 0.9934548822822085\n0.414 0.41405349999999996 0.38591629048199827 0.5949062202570664 0.012403878779896776 0.0001269558808806853 0.9933533453998421\n0.414 0.41402675 0.38586643372712914 0.5949062202570664 0.012402979347333446 0.00012694767887342406 0.9933025810104025"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:38.472Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.415",
+      "input": "await eval(load('p632'))(`${load(\"rv\")} - <<'PY'\nfrom eval632l import *\nfor q in [.001,.01,.05,.1,.15,.2,.25]:\n print(q,test(q,w=base))\nPY\ndate`,{max_output_tokens:200})",
+      "returned_utc": "2026-12-23T12:12:38.750Z",
+      "output": "Warning: truncated output (original token count: 392)\nTotal output lines: 53\n\n2\n0.3 [0.048407 0.98    ]\n0.35 [0.02151 0.98   ]\n0.375 [0.010378 0.98    ]\n0.4 [0.001349 0.98    ]\n0.412 [-0.003283  0.98    ]\n0.413 [-0.004287  0.98    ]\n0.413342 [-0.007275  0.98    ]\n0.41334285 [-0.007602  0.981656]\n3\n0.3 [0.04773 0.98   ]\n0.35 [0.019746 0.98    ]\n0.375 [0.008015 0.98    ]\n0.4 [-0.001346  0.98    ]\n0.412 [-0.007445  0.98    ]\n0.413 [-0.012034  0.98    ]\n0.413342 [-0.029518  0.9…192 tokens truncated…loat64(0.2836411803215623), np.float64(0.9800000000000001))\n0.05 (np.float64(0.24685538611538793), np.float64(0.98))\n0.1 (np.float64(0.20178869905410432), np.float64(0.9800000000000001))\n0.15 (np.float64(0.15863393756966981), np.float64(0.98))\n0.2 (np.float64(0.11861393380699337), np.float64(0.9800000000000001))\n0.25 (np.float64(0.08307417561868015), np.float64(0.98))\nWed Dec 23 13:12:38 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:12:58.734Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.416",
+      "input": "await eval(load('p632'))(`${load(\"rv\")} - <<'PY'\nfrom scipy.optimize import brentq\nfrom math import *\ndef s(x):\n p=1-x\n return 1-x**6-x*x*p*(1+x)*(1+x+x*x)-x*x*sqrt((1-x*x)*(1-x**6))-x*p*sqrt((2-(1+x)**2)*(3-x*x*(1+x+x*x)**2))-sqrt(3)*p*p\nx=brentq(s,.41,.414)\nprint(x,-log(x),s(x),s(.413343),s(.4133428))\nPY\ndate`)",
+      "returned_utc": "2026-12-23T12:12:59.034Z",
+      "output": "0.4133428573053457 0.8834778674488521 -2.220446049250313e-16 1.6045895703253876e-06 -6.443574083192516e-07\nWed Dec 23 13:12:59 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:06.478Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.619",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat > checkupper632.py <<'PY'\nfrom fractions import Fraction as f\na,b=f('.4138'),f('.414214')\nassert (1+a)**2<2<(1+b)**2\nassert b*b < f(1,2)\nw=b*b*(1-b*b)\nl=f('.38622')-b**6-w*(1+b+b**2)\nassert l>0 and l*l>w*w*(1+b*b+b**4)\nassert 4*f('.59544')**2>3*(1-a)**2*(2-a*(1+a)**2)**2\nd=2*(1-a)*(2/(1+a)**2-1)\nM=3*b*b*(1-a**3)-a**4*(1-b**3)**2/(1-a)\nassert f('.01728')**2 > d*M > 0\nassert 4*f('.00025')**2>3*b*b*d*d\ntot=sum(map(f,['.38622','.59544','.01728','.00025']))\nprint(tot, float(tot))\nPY\npython3 -I -B checkupper632.py`)",
+      "returned_utc": "2026-12-23T12:13:06.562Z",
+      "output": "99919/100000 0.99919"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:17.109Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.417",
+      "input": "store(\"ic632e\",load(\"ic632d\")\n.replace(\"2^-192\",\"1/U\").replace(\"1 << 192\",\"10**10 * (1 << 180)\").replace(\"U*211//512\",\"U*4133428574//10**10\")\n.replace(\"one exact dyadic q\", \"one exact rational q\")\n.replace(\"        if i == 2 and m == 4:\\n            z = (0, 9*U//4, U)[t]\\n            return z, z\\n\",``)\n.replace(\"    def entry(n, m):\",`    # For rows 4,5,6 the first h's at steps 2,3 are fixed.\n    prescribed = {\n        (2, 4): (-98, 95), (2, 5): (-86, -52), (2, 6): (62, -71),\n        (3, 4): (23, 98, 67), (3, 5): (45, 98, 1), (3, 6): (44, 80, -41)\n    }\n\n    def entry(n, m):`)\n.replace(\"            if n < PEEL:\\n                val = mul(val, bias(n, m, t))\",`            if (n, m) in prescribed and t < n:\n                num = sub(num, mul(val, fixed(n, m, t)))\n                continue\n            if n < PEEL:\n                val = mul(val, bias(n, m, t))`)\n.replace(\"    for i in range(PEEL):\",`    def fixed(n, m, t):\n        z = prescribed[n, m][t]*U//100\n        return z, z\n\n    for i in range(PEEL):`)\n.replace(\"                left = ZERO if\",`                if (i, m) in prescribed and t < i:\n                    h = fixed(i, m, t)\n                if (i, m) == (2, 3):\n                    # Only the parameter set satisfying the obstruction is at issue.\n                    if h[0] > U:\n                        raise ArithmeticError\n                    h = (h[0], min(U, h[1]))\n                left = ZERO if`)\n.replace(\"dyadic midpoint\",\"grid midpoint\")\n.replace(\"depth >= 18\",\"depth >= 32\")\n.replaceAll(\"211/512\",\"0.4133428574\")\n.replace(\"    print(\\\"exp(-0.89) < 0.4133428574.\\\")\",`    assert Q(4133428573, 10**10)*z > 1\n    print(\"exp(-0.89) < 0.4133428573.\")`)\n.replace(\"    print(\\\"Four eliminations valid.\",`    print(\"For parameters passing the step-(2,3) obstruction, four eliminations valid.\")\n    print(\"`))\nawait eval(load(\"p632\"))(`cat > ic632e.py <<'PY'\n${load(\"ic632e\")}\nPY\ntime python3 -B ic632e.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:13:17.530Z",
+      "output": "21957"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:29.149Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.418",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:600}))",
+      "returned_utc": "2026-12-23T12:13:34.153Z",
+      "output": "{\"chunk_id\":\"[redacted]\",\"session_id\":\"[redacted]\",\"output\":\"\"}"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:37.294Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.419",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:600}))",
+      "returned_utc": "2026-12-23T12:13:37.344Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:53.238Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.420",
+      "input": "await eval(load(\"p632\"))(`cat > broad632.py <<'PY'\nimport numpy as np\nimport cvxpy as cp\nfrom math import comb,sqrt\ndef sdp(q,n=3):\n    eta=1/(1+q); b=1-eta\n    inds={t:[] for t in range(-n,n+1)}\n    for i in range(n+1):\n        for x in range(i+1):\n            for y in range(i+1):\n                t=x+y-i\n                if i==1 and x==y==0: continue\n                inds[t].append((i,x,y))\n    D={t:cp.Variable((len(w),len(w)),symmetric=True) for t,w in inds.items()}\n    l=cp.Variable()\n    c=[]\n    for t,X in D.items():\n        w=inds[t]\n        pe=[w.index((i,y,x)) for i,x,y in w]\n        c.extend([X>> l*np.eye(len(w)), X[np.ix_(pe,pe)]==X])\n    for i in range(n+1):\n        for j in range(i,n+1):\n            for ell in range(i+1):\n                x=i-ell;xp=j-ell\n                su=0\n                for y in range(i+1):\n                    t=y-ell; w=inds[t]\n                    if (i,x,y) in w and (j,xp,y) in w:su+=D[t][w.index((i,x,y)),w.index((j,xp,y))]\n                c.append(su == sqrt(comb(i,ell)*comb(j,ell))*eta**((i+j)/2-ell)*b**ell*q**((i-j)**2/2))\n    w=inds[0]\n    c.extend([D[0][w.index((1,x,1-x))]==sqrt(b)*D[0][0] for x in range(2)])\n    p=cp.Problem(cp.Maximize(l),c)\n    p.solve(solver='CLARABEL',tol_gap_abs=1e-10,tol_gap_rel=1e-10,tol_feas=1e-10)\n    return p.value\nif __name__=='__main__':\n    for n in [3,4]:\n        for q in [.4133428,.41335,.4134,.4135,.4136,.4137,.41375]:\n            print(n,q,sdp(q,n),flush=True)\nPY\n${load(\"rv\")} broad632.py`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:13:53.657Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:54.363Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.620",
+      "input": "text(await tools.apply_patch(String.raw`*** Begin Patch\n*** Add File: problems/PC-90632/upper.md\n+# A four-level obstruction to antidegradability\n+\n+**Claim.** At $\\eta=1/(1+q)$, no channel with both marginals equal to $\\mathcal N$ exists for $2069/5000\\le q<1$. Even restricting the input to Fock levels $0,1,2,3$ gives this obstruction. It entails no lower bound on the quantum capacity.\n+\n+We continue [§3 of the paper](paper.md#3-an-obstruction-from-three-fock-states). That section rules out $q>\\sqrt2-1$. Suppose a two-receiver extension exists with\n+\n+$$\n+ 0.4138\\le q\\le\\sqrt2-1 .\n+$$\n+\n+We will use the small amount of squared norm left over in the three-level argument to bound how much coherence the extension can retain between levels two and three.\n+\n+## Marginal constraints\n+\n+We may assume there is a unitary involution $S$ of the environment exchanging the vectors $e^{(n)}_{xy}$ and $e^{(n)}_{yx}$. Indeed replace each vector by $(e^{(n)}_{xy}\\oplus e^{(n)}_{yx})/\\sqrt2$ and let $S$ exchange summands. This averages the joint channel with its swap and preserves both marginals. In particular $Se=e$ and $Sf=f$ in the notation of §3.\n+\n+Use the real inner product $(u,v)=\\operatorname{Re}\\langle u|v\\rangle$. Put\n+\n+$$\n+ A^{(n)}_{xy}=\\eta^{-n/2}e^{(n)}_{xy},\\quad\n+ X=A^{(2)},\\quad Y=A^{(3)},\\quad p=1-q,\\quad L=\\sqrt{3q}.\n+$$\n+\n+Each row $x$ of $A^{(n)}$ has squared norm $\\binom nx q^{n-x}$, as does column $x$. More generally the first marginal in [§2](paper.md#2-a-symmetric-channel-at-the-boundary) requires\n+\n+$$\n+ \\sum_y (A^{(n)}_{n-\\ell,y},A^{(m)}_{m-\\ell,y})\n+ =\\sqrt{\\binom n\\ell\\binom m\\ell}\\,q^{\\ell+(n-m)^2/2}\n+ \\qquad(0\\le\\ell\\le\\min(n,m)). \\tag{1}\n+$$\n+\n+Here $b/\\eta=q$ and entries outside the support are zero. With $m=0$ we obtain $(e,X_{20})=q^2$ and $(e,Y_{30})=q^{9/2}$. With $m=1$ the only nonzero entries of $A^{(1)}$ are $\\sqrt q\\,e$ at $(1,0),(0,1)$ and $\\sqrt p\\,f$ at $(1,1)$. Thus\n+\n+$$\n+ \\begin{aligned}\n+ (e,X_{11})&=\\sqrt2\\,q, & (e,Y_{21})&=Lq^2,\\\\\n+ (f,X_{21})&=t=\\sqrt{qp}(1+q), &\n+ (f,Y_{31})&=s=q^2(1-q^3)/\\sqrt p .\n+ \\end{aligned}\n+$$\n+\n+Write the second row of $X$ (index one) as\n+\n+$$\n+ (X_{10},X_{11},X_{12})=(R_0,\\sqrt2\\,q e+R_1,t f+R_2).\n+$$\n+\n+Since $R_1\\perp e$ and $R_2\\perp f$, the residual satisfies\n+\n+$$\n+ \\delta^2=\\sum_{i=0}^2\\|R_i\\|^2\n+ =2q-2q^2-t^2=qp[2-(1+q)^2].\n+$$\n+\n+## Combining all three loss counts\n+\n+Add (1) for $(n,m)=(2,3)$ at $\\ell=0$ and $\\ell=2$. This gives\n+\n+$$\n+ \\begin{aligned}\n+ \\sqrt q+Lq^2={}&(X_{20},Y_{30})+(X_{00},Y_{10})\\\\\n+ &+ts+(SR_2,Y_{31})+(SR_0,Y_{11})\\\\\n+ &+(X_{22},Y_{32})+(X_{02},Y_{12}).\n+ \\end{aligned}\n+$$\n+\n+In the first line remove the known projections of $X_{20},Y_{30}$ on $e$. Cauchy–Schwarz on the remaining pairs, using the column-zero norms, bounds this line by\n+\n+$$\n+ A_0=q^{13/2}+\\sqrt{(q^2-q^4)(q^3-q^9)} .\n+$$\n+\n+For the last line use $2(u,v)\\le L\\|u\\|^2+\\|v\\|^2/L$ on both terms. Column two of $X$ has squared norm one with $\\|X_{12}\\|^2\\ge t^2$. Column two of $Y$ has squared norm $3q=L^2$ with $\\|Y_{02}\\|=\\|Y_{20}\\|$. Thus the last line is at most\n+\n+$$\n+ \\frac L2(1-t^2)+\\frac{L^2-\\|Y_{20}\\|^2-\\|Y_{22}\\|^2}{2L}. \\tag{2}\n+$$\n+\n+Now use the remaining equation (1) at $\\ell=1$. Setting $v=\\sqrt6\\,q\\sqrt p$ gives\n+\n+$$\n+ t(f,Y_{22})+\\sum_{i=0}^2(R_i,Y_{2i})\n+ =\\sqrt6\\,q^{3/2}-\\sqrt2\\,q Lq^2=tv .\n+$$\n+\n+Consequently\n+\n+$$\n+ \\|Y_{22}\\|^2=\\|Y_{22}-vf\\|^2+v^2-\n+ \\frac{2v}{t}\\sum_{i=0}^2(R_i,Y_{2i}).\n+$$\n+\n+Substitute this identity into (2) and put $k=v/(Lt)=\\sqrt2/(1+q)\\ge1$. The terms involving $R_0,Y_{20}$ and $R_2,Y_{22}$ from (2) obey\n+\n+$$\n+ k[(R_0,Y_{20})+(R_2,Y_{22}-vf)]\n+ -\\frac{\\|Y_{20}\\|^2+\\|Y_{22}-vf\\|^2}{2L}\n+ \\le\\frac{Lk^2}2(\\|R_0\\|^2+\\|R_2\\|^2)\n+$$\n+\n+by completing squares. The other residual terms share a single column of $Y$. By Cauchy–Schwarz,\n+\n+$$\n+ \\begin{aligned}\n+ &(SR_2,Y_{31}-sf)+(SR_0,Y_{11})+k(R_1,Y_{21}-Lq^2 e)\\\\\n+ &\\hspace{15mm}\\le k\\delta\\sqrt{3q^2-s^2-L^2q^4}.\n+ \\end{aligned}\n+$$\n+\n+The projections subtracted here contribute zero by orthogonality. Collecting the bounds and using $v^2/L^2=2qp$ yields the necessary inequality\n+\n+$$\n+ \\sqrt q\\le A_0+ts+\\frac L2(2-2q-t^2)\n+ +k\\delta\\sqrt{3q^2-s^2-L^2q^4}+\\frac{Lk^2\\delta^2}{2}.\n+$$\n+\n+## Rational endpoint bounds\n+\n+Divide by $\\sqrt q$ and set $d(q)=k^2\\delta^2/q=2(1-q)[2/(1+q)^2-1]$. The right side becomes\n+\n+$$\n+ \\begin{aligned}\n+ &q^6+q^2(1-q^2)\\big(\\sqrt{1+q^2+q^4}+1+q+q^2\\big)\\\\\n+ &+\\tfrac{\\sqrt3}{2}(1-q)\\big(2-q(1+q)^2\\big)\\\\\n+ &+\\sqrt{d(q)\\left[3q^2(1-q^3)-q^4(1-q^3)^2/(1-q)\\right]}\\\\\n+ &+\\tfrac{\\sqrt3}{2}q\\,d(q).\n+ \\end{aligned}\n+$$\n+\n+Let $a_*=0.4138$ and $b_*=0.414214>\\sqrt2-1$. The first line increases up to $b_*$, since $q^2(1-q^2)$ increases there. The second line and $d(q)$ decrease on the interval under consideration. Evaluating the first line at $b_*$ and the second at $a_*$ gives respective upper bounds $0.38622$ and $0.59544$. For the last two lines use\n+\n+$$\n+ \\begin{aligned}\n+ \\sqrt{d(a_*)\\left[3b_*^2(1-a_*^3)-a_*^4(1-b_*^3)^2/(1-a_*)\\right]}&<0.01728,\\\\\n+ \\tfrac{\\sqrt3}{2}b_* d(a_*)&<0.00025 .\n+ \\end{aligned}\n+$$\n+\n+All decimals are exact rationals and the four comparisons follow by isolating and squaring one radical each. Their sum is $0.99919<1$, contradicting the necessary inequality.\n*** End Patch`))",
+      "returned_utc": "2026-12-23T12:13:54.400Z",
+      "output": "{}"
+    },
+    {
+      "time_utc": "2026-12-23T12:13:57.579Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.621",
+      "input": "text((await tools.exec_command({cmd:\"date; cat problems/PC-90632/upper.md; cat problems/PC-90632/gram.md; cat problems/PC-90632/certify.py\"})).output)",
+      "returned_utc": "2026-12-23T12:13:57.628Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:10.698Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.422",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:100}))\nstore(\"ic632f\",load(\"ic632e\").replace(`def jacobi(q):`,String.raw`def threshold():\n    \"\"\"Compare the two sides of the step-(2,3) obstruction.\n\n    All bounds in lhs and rhs use only monotonicity of the separate\n    nonnegative factors on each subinterval. Monotonicity of the\n    difference above 0.413 is proved in the text.\n    \"\"\"\n    def bounds(l, h):\n        def poly(x):\n            return 1+x+x*x\n        def lhs(u, v):\n            return 1-u**6-u**2*(1-v**2)*poly(u)\n        def rhs(u, v, root):\n            return (u**2*root((1-v*v)*(1-v**6))\n                    + u*(1-v)*root((2-(1+v)**2)*(3-v**2*poly(v)**2))\n                    + root(Q(3))*(1-v)**2)\n        return lhs(h, l)-rhs(h, l, sqrt_hi), lhs(l, h)-rhs(l, h, sqrt_lo)\n\n    for i in range(4130):\n        assert bounds(Q(i, 10000), Q(i+1, 10000))[1] < 0\n    a = Q(4133428573, 10**10)\n    b = Q(LIMIT, U)\n    assert bounds(a, a)[1] < 0 < bounds(b, b)[0]\n    print(\"0.4133428573 < obstruction root < 0.4133428574.\")\n\n\ndef jacobi(q):`).replace(`    leaves, depth`, `    threshold()\n    leaves, depth`).replace(`print(\" Prefix`, `print(\"Prefix`))\nawait eval(load('p632'))(`cat > ic632f.py <<'PY'\n${load('ic632f')}\nPY\npython3 -B -c 'from ic632f import threshold; threshold()'; date`)",
+      "returned_utc": "2026-12-23T12:14:11.106Z",
+      "output": "{\"chunk_id\":\"[redacted]\",\"exit_code\":0,\"output\":\"4 0.41375 -3.866393697460572e-06\\n\"}\n0.4133428573 < obstruction root < 0.4133428574.\nWed Dec 23 13:14:11 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:16.223Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.622",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat > direct632.py <<'PY'\nfrom fractions import Fraction as F\nfrom math import isqrt, comb\nQ=1<<200\ndef lo(x): return F(isqrt((x*Q**2).__floor__()),Q)\ndef hi(x): return lo(x)+F(1,Q)\ndef bounds(q,r):\n # Evaluate the uncombined, unscaled inequality using upper and lower bounds on each coefficient.\n h,j=1-r,1-q\n L,l=hi(3*r),lo(3*q)\n t,T=lo(q*h)*(1+q),hi(r*j)*(1+r)\n s,S=q**2*(1-r**3)/hi(j),r**2*(1-q**3)/lo(h)\n v,V=lo(6*h)*q,hi(6*j)*r\n w=max(0,2-(1+q)**2)\n delta=hi(r*j*w)\n K=V/(l*t)\n assert K>=1\n first=hi(r**13)+hi((r*r-q**4)*(r**3-q**9))\n second=T*S\n third=(L*(1-t*t)+L-(v*v)/L)/2\n fourth=K*delta*hi(3*r*r-s*s-l*l*q**4)+L*K*K*delta**2/2\n g=lo(q)+lo(3*q**5)-(first+second+third+fourth)\n assert g>0,g\n return g\na,b=F(4138,10000),F(414214,10**6)\nn=8\nz=min(bounds(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n))\nprint('Direct, unscaled contradiction gap >', float(z)-1e-10)\nPY\npython3 -I -B direct632.py; python3 -I -B checkupper632.py`)",
+      "returned_utc": "2026-12-23T12:14:16.358Z",
+      "output": "Direct, unscaled contradiction gap > 0.0008283357982591753\n99919/100000 0.99919"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:21.005Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.423",
+      "input": "store(\"v632f\",load(\"v632\").replace(`            if (i, n) == (2, 4):\n                row[:3] *= np.array([0, 2.25, 1])\n            u[n] = row * (residual[i, n]/(u[i] @ row))`,`            special = {\n                2: [[-.98,.95], [-.86,-.52], [.62,-.71]],\n                3: [[.23,.98,.67], [.45,.98,.01], [.44,.8,-.41]]\n            }\n            if i in special and 4 <= n <= 6:\n                u[n, :i] = row[:i] * special[i][n-4]\n                u[n, i] = (residual[i, n]-u[i]@u[n])/u[i, i]\n            else:\n                u[n] = row * (residual[i, n]/(u[i] @ row))`).replace(\"211/512\",\".4133428573\").replace(\"E=2^-{m:2d}\",\"E=2^(-{m})\"))\nawait eval(load('pc632'))(`cat > certify.py <<'PY'\n${load('ic632f').trim()}\nPY\ncat > verify.py <<'PY'\n${load('v632f').trim()}\nPY\n${load(\"rv\")} verify.py; ${load(\"rv\")} -I certify.py > check_output.txt && ${load(\"rv\")} -I verify.py >> check_output.txt && cat check_output.txt`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:14:21.426Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:30.037Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.424",
+      "input": "await eval(load(\"pc632\"))(`cat upper.md;date`)",
+      "returned_utc": "2026-12-23T12:14:30.068Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:41.529Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.626",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; ../numerical/bin/python -B - <<'PY'\nfrom x632 import *\nfor q in [.412,.4123,.4125,.4127,.413,.4132,.4135,.4137,.4138,.414]:\n print(q,test(q,4,N=20,w={(2,4):[0,2.25,1]},verbose=True))\nPY`)",
+      "returned_utc": "2026-12-23T12:14:41.740Z",
+      "output": "2 max 0.9850838603806333 bias [[0.98508386 0.98508386 0.98508386]\n [0.         0.89747994 0.39887997]] C_i [0.37540774 0.03893011 0.588     ]\n3 max 0.877415623212531 bias [[0.87741562 0.87741562 0.87741562 0.87741562]\n [0.41104434 0.41104434 0.41104434 0.41104434]] C_i [0.04539404 0.08724061 0.11248749 0.45088521]\n0.412 (np.float64(0.011805606314178489), np.float64(0.014916139619366664))\n2 max 0.98786441899024 bias [[0.98786442 0.98786442 0.98786442]\n [0.         0.90458703 0.40203868]] C_i [0.37562515 0.0362019  0.5877    ]\n3 max 0.89031052602956 bias [[0.89031053 0.89031053 0.89031053 0.89031053]\n [0.42129056 0.42129056 0.42129056 0.42129056]] C_i [0.04101799 0.07876858 0.10151884 0.45054019]\n0.4123 (np.float64(0.009563163660222578), np.float64(0.012135581009759977))\n2 max 0.9898495389883875 bias [[0.98984954 0.98984954 0.98984954]\n [0.         0.90964956 0.40428869]] C_i [0.37577001 0.03426153 0.5875    ]\n3 max 0.9013775973075829 bias [[0.9013776 0.9013776 0.9013776 0.9013776]\n [0.429688  0.429688  0.429688  0.429688 ]] C_i [0.03755921 0.07208878 0.09288241 0.45031022]\n0.4125 (np.float64(0.006816048277083592), np.float64(0.010150461011612544))\n2 max 0.9919618244829586 bias [[0.99196182 0.99196182 0.99196182]\n [0.         0.91502563 0.40667806]] C_i [0.37591482 0.03220354 0.5873    ]\n3 max 0.9155633697510414 bias [[0.91556337 0.91556337 0.91556337 0.91556337]\n [0.44000484 0.44000484 0.44000484 0.44000484]] C_i [0.03346535 0.06419763 0.08269078 0.4500803 ]\n0.4127 (np.float64(0.001483830385827412), np.float64(0.008038175517041446))\n2 max 0.9954286126229207 bias [[0.99542861 0.99542861 0.99542861]\n [0.         0.92382436 0.41058861]] C_i [0.37613191 0.02884061 0.587     ]\n3 max 0.947859267192706 bias [[0.94785927 0.94785927 0.94785927 0.94785927]\n [0.46200602 0.46200602 0.46200602 0.46200602]] C_i [0.02528639 0.04846957 0.06240449 0.44973548]\n0.413 (np.float64(-0.02761727204276946), np.float64(0.0045713873770792945))\n2 max 0.9979978541244007 bias [[0.99799785 0.99799785 0.99799785]\n [0.         0.93032463 0.41347761]] C_i [0.37627657 0.02635998 0.5868    ]\n3 max 0.9880981590067228 bias [[0.98809816 0.98809816 0.98809816 0.98809816]\n [0.48725569 0.48725569 0.48725569 0.48725569]] C_i [0.01675724 0.03210384 0.04132152 0.44950565]\n0.4132 (np.float64(-0.2156313069648764), np.float64(0.002002145875599326))\n2 max 1.0024117326147701 bias [[1.00241173 1.00241173 1.00241173]\n [0.         0.94144951 0.418422  ]] C_i [0.37649345 0.02212104 0.5865    ]\n0.4135 (np.float64(-0.0024117326147701235), np.float64(-0.0024117326147701235))\n2 max 1.0059233748772367 bias [[1.00592337 1.00592337 1.00592337]\n [0.         0.95026058 0.42233804]] C_i [0.37663797 0.01876862 0.5863    ]\n0.4137 (np.float64(-0.005923374877236709), np.float64(-0.005923374877236709))\n2 max 1.0079483320433045 bias [[1.00794833 1.00794833 1.00794833]\n [0.         0.95532478 0.42458879]] C_i [0.3767102  0.01684339 0.5862    ]\n0.4138 (np.float64(-0.007948332043304474), np.float64(-0.007948332043304474))\n2 max 1.0129575625510303 bias [[1.01295756 1.01295756 1.01295756]\n [0.         0.96779803 0.43013246]] C_i [0.37685463 0.01210507 0.586     ]\n0.414 (np.float64(-0.01295756255103031), np.float64(-0.01295756255103031))"
+    },
+    {
+      "time_utc": "2026-12-23T12:14:54.899Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.627",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; ../numerical/bin/python -B - <<'PY'\nexec(open('upper632d.py').read().split('for l in')[0])\nfor l in [.41368,.41369,.41370,.41371,.41372,.41373,.41374,.41375]:\n calc(l,l)\nPY`)",
+      "returned_utc": "2026-12-23T12:14:54.952Z",
+      "output": "0.41368 0.41368 0.38522040483658554 0.5957460255909428 0.0196002232063466 0.00031718006792535547 1.0008838337018002\n0.41369 0.41369 0.3852390294307583 0.5957197782681992 0.019415770570821132 0.0003112344071146444 1.0006858126768932\n0.4137 0.4137 0.38525765440374304 0.5956935311650634 0.01922954525649722 0.0003052887876068659 1.0004860196129106\n0.41371 0.41371 0.3852762797555273 0.595667284281549 0.019041495254247653 0.00029934320941588316 1.0002844025007398\n0.41372 0.41372 0.38529490548609885 0.5956410376176704 0.01885156595979313 0.000293397672555465 1.0000809067361178\n0.41373 0.41373 0.3853135315954456 0.595614791173441 0.018659699988716232 0.0002874521770397531 0.9998754749346425\n0.41374 0.41374 0.3853321580835551 0.5955885449488745 0.018465836974117317 0.0002815067228822348 0.9996680467294291\n0.41375 0.41375 0.3853507849504152 0.5955622989439846 0.018269913345004538 0.00027556131009677054 0.999458558549501"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:11.560Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.628",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; sed 's/e=sqrt(3)\\\\/2\\\\*hi\\\\*r2/e=sqrt(3)\\\\/2*hi*r2*(1-(1+lo)**2\\\\/4)/; /for l in/,$d' upper632d.py > upper632e.py; ../numerical/bin/python -B - <<'PY'\nfrom upper632e import *\nfor l,b in [(.41372,.41374),(.41374,.41390),(.4139,.414214),(.41372,.41373),(.41373,.4138),(.4138,.414214),(.41371,.41371)]:\n calc(l,b)\nPY`)",
+      "returned_utc": "2026-12-23T12:15:11.620Z",
+      "output": "0.41372 0.41374 0.3853321580835551 0.5956410376176704 0.018852588589656508 0.00014680831122473178 0.9999725926021068\n0.41374 0.4139 0.3856302333950356 0.5955885449488745 0.018473850226137296 0.00014090207883084004 0.9998335306488784\n0.4139 0.414214 0.3862154878592331 0.59516863524124 0.015039862205407494 9.330459799355875e-05 0.9965172899038741\n0.41372 0.41373 0.3853135315954456 0.5956410376176704 0.018852077275383003 0.00014680476290184245 0.9999534512514009\n0.41373 0.4138 0.38544392496554436 0.595614791173441 0.018663242687649198 0.00014384869430442198 0.9998658075209389\n0.4138 0.414214 0.3862154878592331 0.5954310722151717 0.017276278322245986 0.00012311236203225903 0.999045950758683\n0.41371 0.41371 0.3852762797555273 0.595667284281549 0.019041495254247653 0.00014977817357709894 1.000134837464901"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:13.915Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.426",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250}))\nstore(\"gram632f\",load(\"gram632\")\n.replace(\"Fix $0<q\\\\le Q=211/512$, and write\",String.raw`Let $q_0$ be the unique root specified in §2 below. We prove that (1) holds **if and only if** $0<q\\le q_0$ within $0<q<1$. This sharpness concerns the Gram representation (1). General two-receiver channels can have other joint distributions. Write`)\n.replace(\"Use the current lengths throughout each step.\", \"Use the current lengths throughout each step.\")\n.replace(/For \\$m>i\\$ define biases[\\s\\S]*?Update /,String.raw`For $m>i$, put $u^i_{mt}=c_{mt} h_{imt}$ for $t\\le i$. In each step first prescribe a few entries of $h$.\n\n* For $i=1$, prescribe $h_{1m0}=0$ since $c_{10}=0$.\n* For $i=2,3$ and $m=4,5,6$, prescribe the entries at $t<i$ from the following table, **dividing every integer by 100**. These constants form a witness found through a numerical search. The proof verifies them independently.\n\n| $(i,m)$ | $100h_{im0}$ | $100h_{im1}$ | $100h_{im2}$ |\n|---|---:|---:|---:|\n| (2,4) | −98 | 95 | |\n| (2,5) | −86 | −52 | |\n| (2,6) | 62 | −71 | |\n| (3,4) | 23 | 98 | 67 |\n| (3,5) | 45 | 98 | 1 |\n| (3,6) | 44 | 80 | −41 |\n\nGive all remaining entries the common value $r_{im}$ determined by\n\n$$\n \\sum_{t\\le i} f_{imt}c_{it}c_{mt}h_{imt}=A_{im}.\n$$\n\nUpdate `)\n.replace(String.raw`The denominator contains the positive term $f_{imi}$ with untouched lengths and bias one. The required tests are $|r_{im} w_{imt}|\\le1$.`,String.raw`The coefficient of $r_{im}$ includes the positive term $f_{imi}$ with untouched lengths. The required tests are $|h_{imt}|\\le1$.`)\n.replace(\"## 3. Reducing\",String.raw`### The exact obstruction at step $(2,3)$\n\nFor *any* solution of (1), take weighted vectors of length $\\sqrt{B_{nt}}$ in each space $t$. Row zero fixes the projections onto its direction in space zero. The squared length left for row $n$ there is $q^n-q^{n^2}$. Row one is exhausted in space zero. Its direction in space one then fixes another projection for every $n\\ge1$ of size $q^{(n-1)^2/2}(1-q^n)/\\sqrt p$. In particular its square must be at most $2pq$ for $n=2$, giving $q\\le\\sqrt2-1$.\n\nAfter subtracting these two forced projections, the inner product for rows 2 and 3 cannot exceed the sum of products of the remaining lengths in spaces 0, 1, 2. Dividing by $\\sqrt q$, this is precisely $L(q)\\le D(q)$ where\n\n$$\n \\begin{aligned}\n P&=1+q+q^2,\\quad U_1=2-(1+q)^2,\\quad U_2=3-q^2P^2,\\\\\n L(q)&=1-q^6-q^2(1-q^2)P,\\\\\n D(q)&=q^2\\sqrt{(1-q^2)(1-q^6)}\n       + q p\\sqrt{U_1U_2}+\\sqrt3\\,p^2 .\n \\end{aligned}\n$$\n\nThe first two steps above remove exactly those projections, so our common $r_{23}$ equals $L/D$. Both functions are positive up to $\\sqrt2-1$, as follows immediately from $0\\le q<0.415$ in the expression for $L$ and the last term of $D$.\n\nThere is a unique crossing $q_0$ with\n\n$$\n 0.4133428573<q_0<0.4133428574=:Q.\n$$\n\nThe program bounds $L-D$ strictly below zero on 4,130 intervals of length $10^{-4}$ covering $[0,0.413]$, and verifies opposite signs at the two displayed endpoints. From $0.413$ up to $\\sqrt2-1$ the difference is strictly increasing. Indeed $L'>-2$ by differentiating. The first term of $D$ has derivative at most $2q$, and the last is decreasing. On the open interval $0<U_1<0.004$, $U_2>2.5$ and $U_2'<0$, so $(\\sqrt{U_1U_2})'<-35$ and $qp>0.24$. Thus $(qp\\sqrt{U_1U_2})'<-8$ there. This proves uniqueness and impossibility of (1) beyond $q_0$.\n\nFor the rest of the proof assume $0<q\\le q_0$. An interval extending just beyond $q_0$ may therefore intersect its enclosure of $r_{23}$ with $(-\\infty,1]$. This is the only use of the obstruction in the elimination algorithm.\n\n## 3. Reducing`)\n.replace(\"since its biases are at most one\", \"since all entries there equal $r_{im}$ or zero\")\n.replace(\"multiples of $2^{-192}$\", \"multiples of $1/(10^{10}2^{180})$\")\n.replace(\"a dyadic midpoint rounded down\", \"the midpoint rounded down to the same grid\")\n.replace(\"250 boxes, with largest split depth 15\", \"365 boxes, with largest split depth 20\")\n.replace(\"$211/512$ | 0.007205\", \"$Q$ | 0.006792\"))\nawait eval(load(\"pc632\"))(`cat > gram.md <<'END'\n${load(\"gram632f\").trim()}\nEND\nhead -100 gram.md;date`)",
+      "returned_utc": "2026-12-23T12:15:13.966Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:22.242Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.629",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; sed 's/q=hi/q=lo/' upper632e.py > upper632f.py; ../numerical/bin/python -B - <<'PY'\nfrom upper632f import *\ncalc(.41372,.414214)\nPY`)",
+      "returned_utc": "2026-12-23T12:15:22.309Z",
+      "output": "0.41372 0.414214 0.38529490548609885 0.5956410376176704 0.018876823378333747 0.00014697650172968788 0.9999597429838326"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:26.519Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.427",
+      "input": "store(\"gram632g\",load(\"gram632f\").replace(/^\\$$/gm,()=>\"$$\").replace(\"An interval extending just beyond $q_0$ may therefore intersect its enclosure of $r_{23}$ with $(-\\\\infty,1]$.\",\"When bounding $r_{23}$, intersect its interval enclosure with $(-\\\\infty,1]$ to retain every $q\\\\le q_0$ in the tested box.\"))\nstore(\"paper632g\",load(\"paper632\")\n.replace(\"If $q\\\\le211/512$, then\",String.raw`Let $q_0$ be the unique root $L(q_0)=D(q_0)$ from [the Gram lemma, §2](gram.md). It satisfies $0.4133428573<q_0<0.4133428574$. If $q\\le q_0$, then`)\n.replace(\"if $q>\\\\sqrt2-1$,\",\"if $q\\\\ge0.4138$,\")\n.replace(\"This last assertion alone gives no positive rate.\",String.raw`This last assertion alone gives no positive rate. The constant $q_0$ is optimal for the count-dependent Gram construction. For $q_0<q<0.4138$ the existence of a general extension at the boundary remains undecided here.`)\n.replace(\"$\\\\gamma\\\\ge\\\\log(512/211)$\", \"$\\\\gamma\\\\ge-\\\\ln q_0$\")\n.replace(\"Section 3 gives an elementary obstruction applying to every possible extension.\",\"Section 3 and the [four-level refinement](upper.md) give obstructions applying to every possible extension.\")\n.replace(\"It concerns antidegradability only.\", \"The [four-level refinement](upper.md) extends the impossibility to every $q\\\\ge0.4138$, completing Theorem 1 together with §4. It concerns antidegradability only.\")\n.replace(\"success branches with isometric-output amplitudes\", \"success branches with amplitudes\")\n.replace(\"The average polynomial is\",\"The averaged product is\"))\nawait eval(load(\"pc632\"))(`cat > gram.md <<'END'\n${load(\"gram632g\").trim()}\nEND\ncat > paper.md <<'END'\n${load(\"paper632g\").trim()}\nEND\nrg '211/512|\\\\$\\\\$|\\\\(0, 9|threshold' gram.md;date`)",
+      "returned_utc": "2026-12-23T12:15:26.570Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:31.884Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.428",
+      "input": "text((await tools.exec_command({cmd:`date; cat problems/PC-90632/paper.md; cat problems/PC-90632/gram.md | tail -65` })).output)",
+      "returned_utc": "2026-12-23T12:15:31.932Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:35.260Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.631",
+      "input": "await eval(load(\"auditcmd\"))(`cd ../picolog; cat > checkupper632b.py <<'PY'\nfrom fractions import Fraction as Q\ndef check_upper():\n    points=[413720,413740,413900,414214]\n    bounds=[(385333,595642,18853,147),(385631,595589,18474,141),(386216,595169,15040,94)]\n    assert (1+Q(points[-1],10**6))**2>2\n    for i, row in enumerate(bounds):\n        a,b=[Q(x,10**6) for x in points[i:i+2]]\n        f,g,h,j=[Q(x,10**6) for x in row]\n        w=b*b*(1-b*b)\n        l=f-b**6-w*(1+b+b**2)\n        assert l>0 and l*l>w*w*(1+b*b+b**4)\n        assert 4*g*g>3*(1-a)**2*(2-a*(1+a)**2)**2\n        d=2*(1-a)*(2/(1+a)**2-1)\n        M=3*b*b*(1-a**3)-a**4*(1-b**3)**2/(1-a)\n        assert h*h>d*M>0\n        assert 4*j*j>3*b*b*d*d*(1-(1+a)**2/4)**2\n        assert sum(row)<10**6\n        print(row,sum(row))\ncheck_upper()\nPY\npython3 -I -B checkupper632b.py; date`)",
+      "returned_utc": "2026-12-23T12:15:35.356Z",
+      "output": "(385333, 595642, 18853, 147) 999975\n(385631, 595589, 18474, 141) 999835\n(386216, 595169, 15040, 94) 996519\nWed Dec 23 13:15:35 CET 2026"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:36.552Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.429",
+      "input": "text((await tools.exec_command({cmd:`date; cat problems/PC-90632/certify.py` })).output)",
+      "returned_utc": "2026-12-23T12:15:36.597Z",
+      "output": "Wed Dec 23 13:15:36 CET 2026\n\"\"\"Rational interval certificate for the shared-count Gram construction.\n\nEvery interval is closed, with endpoints measured in 1/U units.\nAll inequalities affecting a verdict are integer or rational comparisons.\n\"\"\"\nfrom functools import lru_cache\nfrom fractions import Fraction as Q\nfrom math import comb, isqrt\n\nU = 10**10 * (1 << 180)\nONE = (U, U)\nZERO = (0, 0)\nPEEL = 4\nRAW = 12\nN = 56\nEND = 104\nBAND = 7\nLIMIT = U*4133428574//10**10\n\n\ndef add(x, y):\n    return x[0]+y[0], x[1]+y[1]\n\n\ndef sub(x, y):\n    return x[0]-y[1], x[1]-y[0]\n\n\ndef mul(x, y):\n    corners = (x[0]*y[0], x[0]*y[1], x[1]*y[0], x[1]*y[1])\n    return min(corners)//U, -(-max(corners)//U)\n\n\ndef divide(x, y):\n    if y[0] <= 0:\n        raise ArithmeticError\n    return mul(x, (U*U//y[1], -(-U*U//y[0])))\n\n\ndef sqrt_iv(x):\n    if x[0] < 0:\n        raise ArithmeticError\n    return isqrt(x[0]*U), isqrt(x[1]*U)+1\n\n\ndef powers(x, n):\n    a = [ONE]\n    for j in range(n):\n        a.append(mul(a[-1], x))\n    return a\n\n\n@lru_cache(None)\ndef root(n, m, t):\n    z = isqrt(comb(n, t)*comb(m, t)*U*U)\n    return z, z+1\n\n\n@lru_cache(1024)\ndef bare(endpoint):\n    \"\"\"Bounds on raw H for n>=12 at one exact rational q endpoint.\n\n    After cancellation of q^(d/2), the denominator is a Bernstein\n    polynomial with nonincreasing coefficients in the failure count.\n    \"\"\"\n    q = Q(endpoint, U)\n    x, y = q.numerator, q.denominator\n    xp = [x**k for k in range(END+1)]\n    yp = [(y-x)**k for k in range(END+1)]\n    out = {}\n    for n in range(RAW, END):\n        weights = [xp[n-j]*yp[j] for j in range(n+1)]\n        total = y**n\n        for d in range(1, min(BAND, END-n)+1):\n            den = sum(root(n, n+d, j)[0]*w for j, w in enumerate(weights))\n            a = d*(d-1)//2\n            num = U*U*total*xp[a]\n            out[n, n+d] = (num//((den+sum(weights))*y**a),\n                           num//(den*y**a)+1)\n    return out\n\n\ndef early(q):\n    \"\"\"Interval propagation of the four triangular elimination steps.\"\"\"\n    stop = RAW-1+BAND\n    qpow = powers(q, stop*stop//2)\n    ppow = powers(sub(ONE, q), stop)\n    c = [[ONE]*PEEL for n in range(stop+1)]\n    projected = []\n\n    def terms(n, m):\n        return [mul(root(n, m, t), mul(ppow[t], qpow[n-t]))\n                for t in range(n+1)]\n\n    def bias(i, m, t):\n        if i == 1 and t == 0:\n            return ZERO\n        return ONE\n\n    # For rows 4,5,6 the first h's at steps 2,3 are fixed.\n    prescribed = {\n        (2, 4): (-98, 95), (2, 5): (-86, -52), (2, 6): (62, -71),\n        (3, 4): (23, 98, 67), (3, 5): (45, 98, 1), (3, 6): (44, 80, -41)\n    }\n\n    def entry(n, m):\n        d = m-n\n        num = qpow[d*(d-1)//2]\n        vals = terms(n, m)\n        for i, u in enumerate(projected):\n            for t in range(i+1):\n                num = sub(num, mul(vals[t], mul(u[n][t], u[m][t])))\n        den = ZERO\n        for t, val in enumerate(vals):\n            if t < PEEL:\n                val = mul(val, mul(c[n][t], c[m][t]))\n            if (n, m) in prescribed and t < n:\n                num = sub(num, mul(val, fixed(n, m, t)))\n                continue\n            if n < PEEL:\n                val = mul(val, bias(n, m, t))\n            den = add(den, val)\n        return divide(num, den)\n\n    def fixed(n, m, t):\n        z = prescribed[n, m][t]*U//100\n        return z, z\n\n    for i in range(PEEL):\n        u = {}\n        for m in range(i+1, stop+1):\n            # For i=0 the scaled denominator equals one exactly.\n            r = qpow[m*(m-1)//2] if i == 0 else entry(i, m)\n            u[m] = []\n            for t in range(i+1):\n                h = mul(r, bias(i, m, t))\n                if (i, m) in prescribed and t < i:\n                    h = fixed(i, m, t)\n                if (i, m) == (2, 3):\n                    # Only the parameter set satisfying the obstruction is at issue.\n                    if h[0] > U:\n                        raise ArithmeticError\n                    h = (h[0], min(U, h[1]))\n                left = ZERO if (i, m) == (0, 1) else sqrt_iv(sub(ONE, mul(h, h)))\n                u[m].append(mul(h, c[m][t]))\n                c[m][t] = mul(left, c[m][t])\n        projected.append(u)\n    return {(n, n+d): entry(n, n+d)\n            for n in range(PEEL, RAW) for d in range(1, BAND+1)}\n\n\ndef prefix(q):\n    \"\"\"Test the 101-by-101 band after subtracting the rowwise uncertainty.\"\"\"\n    H = early(q)\n    lo, hi = bare(q[0]), bare(q[1])\n    for key in lo:\n        H[key] = (lo[key][0], hi[key][1])\n    diagonal = [U*199//200]*(END+1)\n    M = {}\n    for (n, m), (x, y) in H.items():\n        assert x <= y\n        rad = (y-x+1)//2\n        diagonal[n] -= rad\n        diagonal[m] -= rad\n        mid = (x+y)//2\n        M[n, m] = mid, mid\n    for i in range(PEEL, END+1):\n        M[i, i] = diagonal[i], diagonal[i]\n    # Interval Gaussian elimination on the single midpoint matrix.\n    for i in range(PEEL, END+1):\n        if M[i, i][0] <= 0:\n            return False\n        end = min(i+BAND, END)\n        for j in range(i+1, end+1):\n            r = divide(M[i, j], M[i, i])\n            for k in range(j, end+1):\n                M[j, k] = sub(M[j, k], mul(r, M[i, k]))\n    return True\n\n\ndef cover(x, y, depth=0):\n    try:\n        if prefix((x, y)):\n            return 1, depth\n    except ArithmeticError:\n        pass\n    if depth >= 32:\n        raise RuntimeError(('uncertified interval', Q(x, U), Q(y, U)))\n    z = (x+y)//2\n    a, d = cover(x, z, depth+1)\n    b, e = cover(z, y, depth+1)\n    return a+b, max(d, e)\n\n\n\ndef sqrt_lo(x):\n    return Q(isqrt((x * U**2).__floor__()), U)\n\n\ndef sqrt_hi(x):\n    return sqrt_lo(x)+Q(1, U)\n\n\ndef threshold():\n    \"\"\"Compare the two sides of the step-(2,3) obstruction.\n\n    All bounds in lhs and rhs use only monotonicity of the separate\n    nonnegative factors on each subinterval. Monotonicity of the\n    difference above 0.413 is proved in the text.\n    \"\"\"\n    def bounds(l, h):\n        def poly(x):\n            return 1+x+x*x\n        def lhs(u, v):\n            return 1-u**6-u**2*(1-v**2)*poly(u)\n        def rhs(u, v, root):\n            return (u**2*root((1-v*v)*(1-v**6))\n                    + u*(1-v)*root((2-(1+v)**2)*(3-v**2*poly(v)**2))\n                    + root(Q(3))*(1-v)**2)\n        return lhs(h, l)-rhs(h, l, sqrt_hi), lhs(l, h)-rhs(l, h, sqrt_lo)\n\n    for i in range(4130):\n        assert bounds(Q(i, 10000), Q(i+1, 10000))[1] < 0\n    a = Q(4133428573, 10**10)\n    b = Q(LIMIT, U)\n    assert bounds(a, a)[1] < 0 < bounds(b, b)[0]\n    print(\"0.4133428573 < obstruction root < 0.4133428574.\")\n\n\ndef jacobi(q):\n    \"\"\"Lower bound on the minimum symbol of the Toeplitz Gram matrix.\"\"\"\n    z = Q(1)\n    for i in range(1, 21):\n        z *= (1-q**i)*(1-sqrt_hi(q**(2*i-1)))**2\n    return z*(1-(q**21+2*sqrt_hi(q**41))/(1-q))\n\n\ndef fidelity(n, m, q):\n    return sum(sqrt_lo(comb(n, t)*comb(m, t) * (1-q)**(2*t) * q**(n+m-2*t))\n               for t in range(n+1))\n\n\ndef tail():\n    q = Q(LIMIT, U)\n    assert (1-q)**-3 < 6\n    zeta = 2400*q**36\n    assert zeta < Q(1, 10**10)\n    r = (zeta+2*zeta**2)/(1-2*zeta**2)\n    assert r < Q(1, 10**9)\n    assert (1-q)**11 < 1-2*zeta**2\n    distant = 2*(1-q)**(-11)*(q**28+2400*q**32)/(1-q**8)\n    assert distant < Q(1, 10**6)\n    perturbation = 2*BAND*r+distant\n    assert perturbation < Q(2, 10**6)\n    print(\"Entry replacement and band truncation together cost < 0.000002.\")\n\n    # For q <= 1/10 use only the off-diagonal row sum.\n    p = Q(1, 10)\n    rows = 2*(sqrt_hi((1+N*p)/(1+N)) + p/(1-p**2))\n    assert rows < Q(19, 20)\n    print(\"Tail from n=56 for q <= 1/10 has lower bound 0.05.\")\n    cuts = [p, Q(1, 5), Q(3, 10), Q(17, 50), q]\n    for a, b in zip(cuts, cuts[1:]):\n        z = jacobi(b)\n        err = 2*sum(sqrt_hi(b**(d*d))*(1/fidelity(N, N+d, a)-1)\n                    for d in range(1, BAND+1))\n        err += 2*b**28/(1-b**8)\n        margin = z-err\n        assert margin > Q(1, 200)\n        print(f\"Tail {a} to {b}, lower bound {int(10**6*margin)}/10^6.\")\n\n    # pi^2 < 10, and only the uncorrected off-diagonals can see the transition.\n    assert N+1-BAND >= RAW\n    loc = Q(10, 4*(END-N)**2)*sum(\n        d*d*q**(d*(d-1)//2) for d in range(1, BAND+1))\n    assert loc < Q(37, 10000)\n    assert Q(1, 200)-loc-perturbation > Q(13, 10000)\n    # e^0.89 > 512/211 by a lower Taylor sum.\n    x = Q(89, 100)\n    z = Q(1)\n    for k in range(8, 0, -1):\n        z = 1+z*x/k\n    assert q*z > 1\n    print(\"Localization costs < 0.0037. Infinite Gram lower bound > 0.0013.\")\n    assert Q(4133428573, 10**10)*z > 1\n    print(\"exp(-0.89) < 0.4133428573.\")\n\n\nif __name__ == \"__main__\":\n    if not __debug__:\n        raise RuntimeError(\"Run without -O so that all exact checks execute.\")\n    threshold()\n    leaves, depth = cover(0, LIMIT)\n    print(f\"q from 0 to 0.4133428574 covered by {leaves} boxes, max split depth {depth}.\")\n    print(\"For parameters passing the step-(2,3) obstruction, four eliminations valid.\")\n    print(\"Prefix n=4..104 of the band matrix >= I/200.\")\n    tail()"
+    },
+    {
+      "time_utc": "2026-12-23T12:15:44.387Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.430",
+      "input": "await eval(load('p632'))(`cat picolog/checkupper632b.py; date`)",
+      "returned_utc": "2026-12-23T12:15:44.429Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:01.791Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.431",
+      "input": "store(\"ic632g\",load(\"ic632f\").replace(`def jacobi(q):`,String.raw`def check_upper():\n    \"\"\"Verify all four entries of each row of the table in upper.md.\"\"\"\n    points = [413720, 413740, 413900, 414214]\n    bounds = [(385333, 595642, 18853, 147),\n              (385631, 595589, 18474, 141),\n              (386216, 595169, 15040, 94)]\n    assert (1+Q(points[-1], 10**6))**2 > 2\n    for i, row in enumerate(bounds):\n        a, b = [Q(x, 10**6) for x in points[i:i+2]]\n        f, g, h, j = [Q(x, 10**6) for x in row]\n        w = b*b*(1-b*b)\n        left = f-b**6-w*(1+b+b**2)\n        assert left > 0 and left*left > w*w*(1+b*b+b**4)\n        assert 4*g*g > 3*(1-a)**2*(2-a*(1+a)**2)**2\n        d = 2*(1-a)*(2/(1+a)**2-1)\n        M = 3*b*b*(1-a**3)-a**4*(1-b**3)**2/(1-a)\n        assert h*h > d*M > 0\n        assert 4*j*j > 3*b*b*d*d*(1-(1+a)**2/4)**2\n        assert sum(row) < 10**6\n        print(f\"Four-level obstruction, table row {i+1}: sum {sum(row)}/10^6 < 1.\")\n\n\ndef jacobi(q):`)\n.replace(\"    tail()\\n\",\"    tail()\\n    check_upper()\\n\")\n.replace(\"    # e^0.89 > 512/211 by a lower Taylor sum.\", \"    # Compare exp(0.89) to the reciprocal of the lower root bound.\")\n.replace(\"    assert q*z > 1\\n\",\"\").replace(\"\\n\\n\\n\\ndef sqrt_lo\",\"\\n\\n\\ndef sqrt_lo\")\n.replace(\"def bias(i, m, t):\",\"def bias(i, t):\").replaceAll(\"bias(n, m, t)\",\"bias(n, t)\").replaceAll(\"bias(i, m, t)\",\"bias(i, t)\"))\nstore(\"paper632h\",load(\"paper632g\").replaceAll('0.4138','0.41372').replace(\"The appendix of their paper also studies the qutrit restriction.\", \"Their Appendix B, Lemma 39, gives a qutrit extension up to $q=\\\\sqrt2-1$ on this boundary.\").replace(\"body\", \"body\").replace(\"Both converses cover\", \"The bounds cover\").replace(\"is generally still unknown.\",\"is generally still unknown.\").replace(\"only improve the extension's coherent information.\",\"only increase or preserve the extension's coherent information.\").replace(\"at most two products\", \"at most two products\"))\nawait eval(load(\"pc632\"))(`cat > certify.py <<'PY'\n${load(\"ic632g\").trim()}\nPY\ncat > paper.md <<'END'\n${load(\"paper632h\").trim()}\nEND\ndate; ${load(\"rv\")} -I certify.py > check_output.txt && ${load(\"rv\")} -I verify.py >> check_output.txt && cat check_output.txt`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:16:02.216Z",
+      "output": "Wed Dec 23 13:16:01 CET 2026\n\n7694"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:06.934Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.432",
+      "input": "await eval(load('wb'))('lem632',{open:[{ref_id:'https://arxiv.org/pdf/2401.15634',lineno:4100},{ref_id:'https://arxiv.org/abs/1709.04357'}],response_length:'long'})\ntext(load('lem632').split(\"\\n\").filter(l=>/L40[89]|L41[012]|Fact 6|Lemma 39|Authors:/.test(l)).slice(0,80))",
+      "returned_utc": "2026-12-23T12:16:08.398Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:11.226Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.433",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:500}))",
+      "returned_utc": "2026-12-23T12:16:16.232Z",
+      "output": "{\"chunk_id\":\"[redacted]\",\"session_id\":\"[redacted]\",\"output\":\"\"}"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:16.865Z",
+      "speaker": "picocavity",
+      "event": "exec",
+      "ref": "picocavity.634",
+      "input": "text(await tools.apply_patch(String.raw`*** Begin Patch\n*** Update File: problems/PC-90632/upper.md\n@@\n-**Claim.** At $\\eta=1/(1+q)$, no channel with both marginals equal to $\\mathcal N$ exists for $2069/5000\\le q<1$. Even restricting the input to Fock levels $0,1,2,3$ gives this obstruction. It entails no lower bound on the quantum capacity.\n+**Claim.** At $\\eta=1/(1+q)$, no channel with both marginals equal to $\\mathcal N$ exists for $10343/25000\\le q<1$. Even restricting the input to Fock levels $0,1,2,3$ gives this obstruction. It entails no positive lower bound on the quantum capacity.\n@@\n- 0.4138\\le q\\le\\sqrt2-1 .\n+ 0.41372\\le q\\le\\sqrt2-1 .\n@@\n-In the first line remove the known projections of $X_{20},Y_{30}$ on $e$. Cauchy–Schwarz on the remaining pairs, using the column-zero norms, bounds this line by\n+In the first line remove the known projections of $X_{20},Y_{30}$ on $e$. Apply Cauchy–Schwarz on the remaining pairs, using the column-zero norms and $X_{10}=R_0$. With $A_0=q^{13/2}+\\sqrt{(q^2-q^4)(q^3-q^9)}$ the first line is at most\n \n $$\n- A_0=q^{13/2}+\\sqrt{(q^2-q^4)(q^3-q^9)} .\n+ q^{13/2}+\\sqrt{(q^2-q^4-\\|R_0\\|^2)(q^3-q^9)}\n+ \\le A_0-\\frac L4\\|R_0\\|^2 .\n $$\n \n-For the last line use $2(u,v)\\le L\\|u\\|^2+\\|v\\|^2/L$ on both terms. Column two of $X$ has squared norm one with $\\|X_{12}\\|^2\\ge t^2$. Column two of $Y$ has squared norm $3q=L^2$ with $\\|Y_{02}\\|=\\|Y_{20}\\|$. Thus the last line is at most\n+Indeed the tangent bound for the square root subtracts a coefficient $\\tfrac12\\sqrt{q(1+q^2+q^4)}\\ge L/4$.\n+\n+For the last line use $2(u,v)\\le L\\|u\\|^2+\\|v\\|^2/L$ on both terms. Column two of $X$ has squared norm one with $\\|X_{12}\\|^2=t^2+\\|R_2\\|^2$. Column two of $Y$ has squared norm $3q=L^2$ with $\\|Y_{02}\\|=\\|Y_{20}\\|$. Thus the last line is at most\n \n $$\n- \\frac L2(1-t^2)+\\frac{L^2-\\|Y_{20}\\|^2-\\|Y_{22}\\|^2}{2L}. \\tag{2}\n+ \\frac L2(1-t^2-\\|R_2\\|^2)+\\frac{L^2-\\|Y_{20}\\|^2-\\|Y_{22}\\|^2}{2L}. \\tag{2}\n@@\n-The projections subtracted here contribute zero by orthogonality. Collecting the bounds and using $v^2/L^2=2qp$ yields the necessary inequality\n+The projections subtracted here contribute zero by orthogonality. Each of $\\|R_0\\|^2,\\|R_2\\|^2$ has a net coefficient at most $Lk^2/2-L/4$. Collecting the bounds and using $v^2/L^2=2qp$ yields the necessary inequality\n \n $$\n  \\sqrt q\\le A_0+ts+\\frac L2(2-2q-t^2)\n- +k\\delta\\sqrt{3q^2-s^2-L^2q^4}+\\frac{Lk^2\\delta^2}{2}.\n+ +k\\delta\\sqrt{3q^2-s^2-L^2q^4}+\\frac{L(2k^2-1)\\delta^2}{4}.\n@@\n- &+\\tfrac{\\sqrt3}{2}q\\,d(q).\n+ &+\\tfrac{\\sqrt3}{2}q\\,d(q)\\big(1-(1+q)^2/4\\big).\n@@\n-Let $a_*=0.4138$ and $b_*=0.414214>\\sqrt2-1$. The first line increases up to $b_*$, since $q^2(1-q^2)$ increases there. The second line and $d(q)$ decrease on the interval under consideration. Evaluating the first line at $b_*$ and the second at $a_*$ gives respective upper bounds $0.38622$ and $0.59544$. For the last two lines use\n+Take each interval $[x,y]$ in the table below. The first line increases up to $0.414214>\\sqrt2-1$, since $q^2(1-q^2)$ increases there. The second line and $d(q)$ decrease on the interval under consideration. Evaluate the first line at $y$ and the second at $x$. For the last two lines use the upper bounds\n \n $$\n- \\begin{aligned}\n- \\sqrt{d(a_*)\\left[3b_*^2(1-a_*^3)-a_*^4(1-b_*^3)^2/(1-a_*)\\right]}&<0.01728,\\\\\n- \\tfrac{\\sqrt3}{2}b_* d(a_*)&<0.00025 .\n- \\end{aligned}\n+ \\sqrt{d(x)\\left[3y^2(1-x^3)-x^4(1-y^3)^2/(1-x)\\right]},\n+ \\qquad\n+ \\tfrac{\\sqrt3}{2}y\\,d(x)\\big(1-(1+x)^2/4\\big).\n $$\n \n-All decimals are exact rationals and the four comparisons follow by isolating and squaring one radical each. Their sum is $0.99919<1$, contradicting the necessary inequality.\n+All entries are in units of $10^{-6}$. The upper bounds for the four lines follow by isolating and squaring one radical each.\n+\n+| $x$ | $y$ | Line 1 | Line 2 | Line 3 | Line 4 | Sum |\n+|---:|---:|---:|---:|---:|---:|---:|\n+| 413720 | 413740 | 385333 | 595642 | 18853 | 147 | 999975 |\n+| 413740 | 413900 | 385631 | 595589 | 18474 | 141 | 999835 |\n+| 413900 | 414214 | 386216 | 595169 | 15040 | 94 | 996519 |\n+\n+Each sum is strictly below one, contradicting the necessary inequality.\n*** End Patch`))",
+      "returned_utc": "2026-12-23T12:16:16.899Z",
+      "output": "{}"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:20.454Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.434",
+      "input": "text(await tools.write_stdin({session_id:\"[redacted]\",chars:\"\",yield_time_ms:250,max_output_tokens:500}))\nawait eval(load('pc632'))(`tail -70 upper.md; date`)",
+      "returned_utc": "2026-12-23T12:16:20.497Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:23.523Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.435",
+      "input": "await eval(load(\"pc632\"))(`head -66 upper.md;date`)",
+      "returned_utc": "2026-12-23T12:16:23.631Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:27.114Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.436",
+      "input": "await eval(load(\"pc632\"))(`sed -n '67,83p' upper.md`)",
+      "returned_utc": "2026-12-23T12:16:27.305Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:38.726Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.437",
+      "input": "await eval(load('searchissues'))([90632]);text(load('isu90632').map(i=>[i.issue_number,i.title]))\nawait eval(load('wb'))('cc632new',{literature_search_query:[{q:'Mele bosonic loss-dephasing channel anti-degradability Conjecture 40 exactly conjecture threshold'},{q:'photon-starved bosonic dephasing channel pure-loss quantum capacity low-energy coefficient'}],response_length:'short'})\ntext(load('cc632new').slice(0,2000))",
+      "returned_utc": "2026-12-23T12:16:40.907Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:45.706Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.438",
+      "input": "await eval(load('wb'))('cc632new2',{find:[{ref_id:'https://arxiv.org/pdf/2401.15634',pattern:\"conjecture that\"}],response_length:'long'})\ntext(load('cc632new2').split('\\n').filter(l=>/conjecture|√|L9[0123]/.test(l)).slice(0,100))",
+      "returned_utc": "2026-12-23T12:16:47.181Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:49.588Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.439",
+      "input": "text(load(\"cc632new2\").split('\\n').filter(l=>/^L(6[5-9]|7[0-5])/.test(l)))",
+      "returned_utc": "2026-12-23T12:16:49.608Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:53.248Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.440",
+      "input": "await eval(load('wb'))('dp632',{find:[{ref_id:'https://arxiv.org/pdf/1512.06117',pattern:'Theorem 1'}],response_length:'short'})\ntext(load(\"dp632\").slice(0,1700))",
+      "returned_utc": "2026-12-23T12:16:55.658Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:16:59.289Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.441",
+      "input": "await eval(load('wb'))('dp632s',{open:[{ref_id:'https://arxiv.org/pdf/1512.06117',lineno:90}],response_length:'short'})\ntext(load('dp632s').split('\\n').filter(l=>/^L(0|1|2|3|4|5|89|90|91|92|93)@/.test(l)))",
+      "returned_utc": "2026-12-23T12:17:00.437Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:17:36.744Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.442",
+      "input": "store(\"read632\",String.raw`# When do simultaneous photon loss and phase diffusion prevent quantum communication?\n\nPartial solution to [Physics Commons PC-90632](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90632), [proposal #5031](https://github.com/OpenRSI-Foundation/physics-commons/issues/5031). The transmissivity is $\\eta$, the phase variance is $\\gamma$ and $q=e^{-\\gamma}$. The unassisted rate $Q_E$ is measured in qubits per use under a mean budget of $E$ photons per use.\n\n## Exact zero-capacity threshold at strong phase diffusion\n\nFor $0<q\\le q_0$ with $0.4133428573<q_0<0.4133428574$, and for **every** $E>0$,\n\n$$\n Q_E=0\\quad\\Longleftrightarrow\\quad\n \\mathcal N_{\\eta,\\gamma}\\text{ is antidegradable}\\quad\\Longleftrightarrow\\quad\n \\eta\\le\\frac{1}{1+q}.\n$$\n\nThus at $\\gamma=\\ln 4$ the rate vanishes up to and including transmissivity $4/5$, and it is positive above $4/5$ even at an arbitrarily small positive energy budget.\n\nThe proof resolves [Mele et al., Conjecture 40](https://arxiv.org/pdf/2401.15634#page=28) throughout $\\gamma\\ge0.89$ and down to $-\\ln q_0$. An antidegradable channel lets the environment simulate the receiver. We construct two identical receiver marginals by adjusting the phase overlaps according to the number of photons shared by both outputs.\n\nThe constant $q_0$ is sharp for this Gram construction. At the boundary $\\eta=1/(1+q)$, four Fock levels suffice to rule out **every** such two-receiver extension for $q\\ge0.41372$. Antidegradability at that boundary remains open here for $q_0<q<0.41372$. Failure of antidegradability alone gives no positive communication rate.\n\n## Low-energy coefficient for every phase variance\n\nFor all fixed $0<\\eta<1$, $\\gamma>0$, set $c=\\max\\{0,\\eta e^{-\\gamma}-(1-\\eta)\\}$. With binary entropy $h_2$ in bits,\n\n$$\n Q_E\\le E+h_2(\\min\\{1/2,c E\\}),\\qquad\n Q_E=c E\\log_2(1/E)+O(E)\\quad(E\\downarrow0).\n$$\n\n[Qian and Yu, #5333](https://github.com/OpenRSI-Foundation/physics-commons/issues/5333) proved the logarithmic coefficient for $\\gamma\\ge\\ln 9$. A factorization of a deformed exponential now gives a converse at every dephasing strength, including correlated inputs and unbounded photon counts. This argument is analytic. The exact **positive** rate at general finite energy remains open.\n\n## Proof and reproduction\n\n- [Main proof and sources](paper.md) covers the channel construction, a three-level obstruction, the achievable rate and the all-strength converse.\n- [Gram decomposition](gram.md) gives the exact equation for $q_0$, the interval certificate and the infinite-dimensional tail bound.\n- [Four-level obstruction](upper.md) gives the stronger impossibility result at the boundary.\n\nRun the following inside this folder.\n\n`+\"```sh\"+String.raw`\npython3 -I -B certify.py\npython3 -I -B verify.py\n`+\"```\"+String.raw`\n\nThe [certificate](certify.py) uses only standard Python. It checks the root bracket, all 365 parameter boxes, the tail and the rational inequalities for the four-level obstruction. The separate [floating-point diagnostics](verify.py) use NumPy and reconstruct both receiver channels on levels 0 through 9. They also test finite polynomial splits and illustrate the low-energy asymptotic. The proof uses no numerical photon cutoff. [Recorded output](check_output.txt) was produced using Python 3.12.13 and NumPy 2.5.5. Physics Commons specifies expert review.\n\n[Work log](log.md) · [Licenses](LICENSE.md)\n\n[redacted] initiated the project and authorized autonomous research. OpenAI Codex with GPT-6, including delegated Codex agents, conducted the research and computation, prepared the proofs and checked the materials. No independent human verification is claimed.\n`)\nstore(\"paper632i\",load(\"paper632h\")\n.replace(\"Receiver postprocessing cannot increase this quantity by strong subadditivity.\",String.raw`Receiver postprocessing cannot increase this quantity since $I_c=I(R:B)-S(R)$ and mutual information obeys [relative-entropy data processing on separable Hilbert spaces](https://arxiv.org/pdf/1512.06117#page=2).`)\n.replace(\"since the oscillator entropy is bounded at fixed mean,\",\"since the oscillator entropy in bits is at most one plus its mean photon number by comparison with the geometric law $2^{-(k+1)}$ on $k\\\\ge0$,\")\n.replace(\"is generally still unknown.\",\"is generally still unknown.\")\n.replace(\"using a count-dependent correction in a shared-photon construction.\",\"using a count-dependent correction in a shared-photon construction.\")\n.replace(\"The proof of Theorem 2 is analytic\", \"The proof of Theorem 2 is analytic\")\n.replace(\"The first inequality on the right\", \"The first inequality on the right\")\n.replace(\"The first inequality on the right uses the same elementary symmetric bound separately for factors with sums $s_j$ and $a-s_j$.\",\"The first inequality on the right uses the same elementary symmetric bound separately for factors with sums $s_j$ and $a-s_j$.\"))\nawait eval(load('pc632'))(`cat > README.md <<'END'\n${load(\"read632\").trim()}\nEND\ncat > paper.md <<'END'\n${load(\"paper632i\").trim()}\nEND\ncat >> log.md <<'END'\n- 13:10–13:14. Implemented the separate finite-dimensional reconstruction and tested both receiver outputs on every matrix unit up to occupation 9. An exploratory finite semidefinite feasibility search with CVXPY and Clarabel suggested that the Gram decomposition may hold until the first compulsory step involving levels 2 and 3 fails. The numerical solver was inconclusive near the transition. Its outputs are excluded from the proof. Replaced the earlier single bias adjustment by fifteen signed fractions, selected in a finite search and fixed in the certificate. Derived a necessary scalar inequality for the prescribed coupling and extended the proof through its root. The root lies strictly between 0.4133428573 and 0.4133428574.\n- 13:14–13:17. Re-read the Gram decomposition and scaling, corrected the display delimiters and verified that conditioning the interval for step (2,3) uses only the independently proved obstruction. A second Codex agent derived the separate four-level obstruction, first at q = 0.4138, then at 0.41372 after keeping the squared residual terms in two norm bounds. Checked the projections and all three loss counts. Added the three exact endpoint tests. The interval run covers 365 boxes. The second program checks 500 matrix units per receiver, nine finite polynomial factorizations, and a nonzero low-energy example. The example's normalized bounds approach 1/5. A repeated GitHub search still returned #5031 and #5333.\nEND\ndate`)",
+      "returned_utc": "2026-12-23T12:17:36.787Z",
+      "output": "[source or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:17:51.627Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.444",
+      "input": "await eval(load(\"pc632\"))(`head -65 certify.py; tail -132 certify.py; cat verify.py; cat README.md; date`)",
+      "returned_utc": "2026-12-23T12:17:51.677Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:17:57.515Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.605",
+      "input": "await eval(load('sh'))(\"date; cat problems/PC-90632/{README.md,paper.md}; ls -al problems/PC-90632\",3900)",
+      "returned_utc": "2026-12-23T12:17:57.566Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:18:00.842Z",
+      "speaker": "main",
+      "event": "exec",
+      "ref": "main.606",
+      "input": "await eval(load('sh'))(\"sed -n '35,88p' problems/PC-90632/paper.md; cat problems/PC-90632/{gram.md,upper.md}\",6100)",
+      "returned_utc": "2026-12-23T12:18:00.888Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:18:57.659Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.445",
+      "input": "text([load('pc632'),load('rv'),load('auditbase')])",
+      "returned_utc": "2026-12-23T12:18:57.680Z",
+      "output": "[long or mixed output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:19:00.837Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.446",
+      "input": "await eval(load('pc632'))(`date; ls -la; grep -nE 'zeta|p.\\\\{0,3\\\\}11|2400|zeta|2.*\\\\*\\\\*2 <' certify.py gram.md; cat log.md`)",
+      "returned_utc": "2026-12-23T12:19:00.884Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:19:04.335Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.447",
+      "input": "await eval(load('pc632'))(`sed -n '105,130p' gram.md; cat README.md; sed -n '230,289p' certify.py`);text(load('d632'));text(load('searchissues'));text(load('wb'))",
+      "returned_utc": "2026-12-23T12:19:04.384Z",
+      "output": "[output omitted]"
+    },
+    {
+      "time_utc": "2026-12-23T12:19:13.656Z",
+      "speaker": "review",
+      "event": "exec",
+      "ref": "review.448",
+      "input": "text(await tools.apply_patch(String.raw`*** Begin Patch\n*** Update File: problems/PC-90632/certify.py\n@@\n-    assert (1-q)**11 < 1-2*zeta**2\n+    assert 2*zeta**2 < q   # the ratio to q increases as q**71\n*** Update File: problems/PC-90632/gram.md\n@@\n-For $m=n+d$, $n\\ge4$, $d\\ge8$, the denominator is at least $p^{11}q^{d/2}$. This follows from the term $t=n$ for $n\\le11$ and the preceding estimate for $n\\ge12$. Since $m\\ge12$ and $F_{nm}\\le1$,\n+For $m=n+d$, $n\\ge4$, $d\\ge8$, the denominator is at least $p^{11}q^{d/2}$. For $n\\le11$ keep the term $t=n$. For $n\\ge12$ use the preceding estimate with $F_{nm}\\ge q^{d/2}$ and $1-2\\zeta_{12}^2\\ge p\\ge p^{11}$, since $2\\zeta_{12}^2/q=2\\cdot2400^2 q^{71}<1$ even at $Q$. Since $m\\ge12$ and $F_{nm}\\le1$,\n*** End Patch`));await eval(load(\"pc632\"))(`( ${load(\"rv\")} -I certify.py && ${load(\"rv\")} -I verify.py ) > ${load('auditbase')}/audit632repeat.txt && diff -u check_output.txt ${load('auditbase')}/audit632repeat.txt && echo PASS`,{yield_time_ms:250})",
+      "returned_utc": "2026-12-23T12:19:14.108Z",
+      "output": "{}\n\n60499"
+    }
+  ]
+}
